@@ -663,10 +663,13 @@ async function apiRequest(url, options = {}) {
   try {
     res = await fetch(url, { ...options, headers, credentials: same ? "same-origin" : "omit" });
   } catch (_) {
-    throw new Error("تعذر الاتصال بالخادم؛ تحقق من رابط الربط أو من الإنترنت");
+    throw new Error("تعذر الوصول إلى خادم Google. تأكد أن نشر Apps Script مضبوط على «التنفيذ كـ: أنا» و«الوصول: أي شخص» ثم انشر نسخة جديدة");
   }
-  let data = {};
+  let data = null;
   try { data = await res.json(); } catch (_) {}
+  if (data === null || typeof data !== "object") {
+    throw new Error("رد الخادم غير صالح (تحقق من كود Apps Script ومن إعداد النشر)");
+  }
   if (!res.ok || data.ok === false) {
     const err = new Error(data.message || data.error || `تعذر تنفيذ الطلب (${res.status})`);
     err.status = res.status;
@@ -909,12 +912,13 @@ $("loginForm").addEventListener("submit", async e => {
       method: "POST",
       body: JSON.stringify({
         action: "login",
-        email: $("email").value.trim(),
+        email: $("email").value.trim().toLowerCase(),
         password: pass
       })
     });
     sessionToken = data.token || "";
-    authenticated = data.authenticated !== false;
+    authenticated = data.ok === true && data.authenticated === true && !!sessionToken;
+    if (!authenticated) throw new Error("البريد أو كلمة المرور غير صحيحة");
     $("password").value = "";
     $("loginModal").classList.remove("open");
     if (authenticated) {
