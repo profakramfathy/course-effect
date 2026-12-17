@@ -565,7 +565,7 @@ textarea { min-height: 125px; resize: vertical; }
 
 const STORAGE_KEY = "athar_platform_items_v1";
 const PASSCODE_KEY = "athar_faculty_passcode_v1";
-const ENDPOINT_KEY = "athar_api_endpoint_v1";
+const ENDPOINT_KEY = "athar_api_endpoint_v2";
 const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxUFbHAT98WpTw9kaNFhVq36uuZ-iTwNJBwgUvL2RJH-A82LFJXlM88DFIZV2P5Jf1HzQ/exec";
 const DEFAULT_PASSCODE = "profakram";
 
@@ -624,8 +624,8 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
 }[c]));
 
 function getEndpoint() {
-  const saved = localStorage.getItem(ENDPOINT_KEY);
-  if (saved !== null) return saved.trim();
+  const saved = (localStorage.getItem(ENDPOINT_KEY) || "").trim();
+  if (saved) return saved;
   return DEFAULT_ENDPOINT;
 }
 
@@ -1049,13 +1049,13 @@ $("backendForm").addEventListener("submit", async e => {
   toast(val ? "تم حفظ رابط الربط السحابي وتحديث البيانات." : "تم التحويل إلى وضع التخزين المحلي.");
 });
 $("clearEndpoint").addEventListener("click", async () => {
-  localStorage.removeItem(ENDPOINT_KEY);
-  $("endpointInput").value = "";
+  localStorage.setItem(ENDPOINT_KEY, DEFAULT_ENDPOINT);
+  $("endpointInput").value = DEFAULT_ENDPOINT;
   $("backendModal").classList.remove("open");
   authenticated = false;
   $("adminPanel").classList.remove("visible");
   await loadPublished();
-  toast("تم إلغاء الربط السحابي والعودة للوضع المحلي.");
+  toast("تمت إعادة ضبط الرابط السحابي الافتراضي.");
 });
 
 $("themeBtn").addEventListener("click", () => {
