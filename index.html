@@ -1,1557 +1,1074 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة الأثر - تصميم الأستاذ الدكتور أكرم فتحى مصطفى</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #0f4c5c;
-      --primary-hover: #0b3a47;
-      --secondary: #167d8e;
-      --accent: #2ec4b6;
-      --bg: #f3f7f8;
-      --surface: #ffffff;
-      --surface-alt: #eaf2f4;
-      --text: #162a30;
-      --text-muted: #526a71;
-      --border: #d4e2e6;
-      --star: #f59e0b;
-      --star-empty: #cbd5e1;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --shadow: 0 8px 24px rgba(15, 76, 92, 0.08);
-      --radius: 14px;
-    }
-
-    [data-theme="dark"] {
-      --primary: #2ec4b6;
-      --primary-hover: #25a99d;
-      --secondary: #167d8e;
-      --accent: #0f4c5c;
-      --bg: #0b191d;
-      --surface: #12262c;
-      --surface-alt: #18323a;
-      --text: #e8f3f5;
-      --text-muted: #98b4bc;
-      --border: #23434d;
-      --star-empty: #35545e;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
-
-    /* Header */
-    header {
-      background: linear-gradient(135deg, #0f4c5c 0%, #167d8e 100%);
-      color: #ffffff;
-      padding: 20px 0 28px;
-      box-shadow: 0 4px 20px rgba(15, 76, 92, 0.2);
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-    }
-
-    .brand-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-
-    .brand-sub {
-      font-size: 0.92rem;
-      opacity: 0.95;
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    .brand-sub a,
-    footer a {
-      color: #ffffff;
-      font-weight: 800;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      transition: opacity 0.2s ease;
-    }
-
-    footer a {
-      color: var(--primary);
-    }
-
-    .brand-sub a:hover,
-    footer a:hover {
-      opacity: 0.85;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.26);
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost.active-faculty {
-      background: #2ec4b6;
-      color: #072026;
-      border-color: #2ec4b6;
-    }
-
-    .hero-desc {
-      max-width: 780px;
-      font-size: 1rem;
-      opacity: 0.95;
-    }
-
-    /* Status Bar */
-    .status-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 16px;
-      margin: -18px auto 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow);
-      position: relative;
-      z-index: 2;
-    }
-
-    .status-indicator {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--warning);
-      display: inline-block;
-    }
-
-    .dot.online {
-      background: var(--success);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
-    }
-
-    .dot.error {
-      background: var(--danger);
-    }
-
-    .status-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .stat-value {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .stat-icon {
-      font-size: 1.7rem;
-      opacity: 0.9;
-    }
-
-    /* Faculty Moderation Panel */
-    .faculty-panel {
-      display: none;
-      background: var(--surface);
-      border: 2px solid var(--secondary);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .faculty-panel.open {
-      display: block;
-    }
-
-    .faculty-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .faculty-badge {
-      background: rgba(22, 125, 142, 0.14);
-      color: var(--primary);
-      border: 1px solid var(--secondary);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    .pending-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .pending-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .pending-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Layout */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 22px;
-      align-items: start;
-      margin-bottom: 40px;
-    }
-
-    @media (max-width: 920px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .moderation-notice {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    /* Form */
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    input[type="url"],
-    input[type="password"],
-    textarea,
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.95rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    input:focus,
-    textarea:focus,
-    select:focus {
-      outline: none;
-      border-color: var(--secondary);
-      box-shadow: 0 0 0 3px rgba(22, 125, 142, 0.16);
-    }
-
-    textarea {
-      min-height: 115px;
-      resize: vertical;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .checkbox-row input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--secondary);
-      cursor: pointer;
-    }
-
-    /* Star Rating */
-    .rating-box {
-      background: var(--surface-alt);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .rating-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .stars {
-      display: inline-flex;
-      flex-direction: row-reverse;
-      gap: 3px;
-    }
-
-    .stars button {
-      background: none;
-      border: none;
-      font-size: 1.3rem;
-      color: var(--star-empty);
-      cursor: pointer;
-      transition: transform 0.12s ease, color 0.12s ease;
-      line-height: 1;
-      padding: 2px;
-    }
-
-    .stars button.active,
-    .stars button:hover,
-    .stars button:hover ~ button {
-      color: var(--star);
-    }
-
-    .stars button:hover {
-      transform: scale(1.15);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: none;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      width: 100%;
-    }
-
-    [data-theme="dark"] .btn-primary {
-      color: #09181b;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-approve {
-      background: var(--success);
-      color: #fff;
-      padding: 6px 14px;
-      font-size: 0.84rem;
-    }
-
-    .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      font-size: 0.84rem;
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--secondary);
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.12);
-      color: var(--danger);
-      border: 1px solid rgba(239, 68, 68, 0.28);
-      padding: 6px 12px;
-      font-size: 0.84rem;
-    }
-
-    /* Toolbar */
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .toolbar input {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .toolbar select {
-      width: auto;
-      min-width: 145px;
-    }
-
-    /* Feedback List */
-    .feedback-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .feedback-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-
-    .feedback-item:hover {
-      border-color: var(--secondary);
-      transform: translateY(-1px);
-    }
-
-    .feedback-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .author-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0f4c5c, #2ec4b6);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .author-name {
-      font-weight: 800;
-      font-size: 0.96rem;
-    }
-
-    .feedback-date {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .feedback-text {
-      font-size: 0.96rem;
-      color: var(--text);
-      margin-bottom: 12px;
-      white-space: pre-wrap;
-    }
-
-    .feedback-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-
-    .like-btn {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-    }
-
-    .like-btn:hover,
-    .like-btn.liked {
-      background: rgba(46, 196, 182, 0.16);
-      border-color: var(--secondary);
-      color: var(--primary);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border-radius: var(--radius);
-      border: 1px dashed var(--border);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 520px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .modal-note {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: #0f4c5c;
-      color: #fff;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.25s ease;
-      z-index: 200;
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px 0 32px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3941">
+<meta name="description" content="لوحة الأثر الأكاديمية لتوثيق وتحليل أثر مقرر مدخل إلى تكنولوجيا التعليم وآراء الطلاب">
+<title>لوحة الأثر | الأستاذ الدكتور أكرم فتحي مصطفى – جامعة قنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f3f7f6;
+  --surface: #ffffff;
+  --surface2: #f7faf9;
+  --ink: #17343a;
+  --muted: #71858a;
+  --line: #e2ece9;
+  --brand: #0b5962;
+  --brand2: #137c80;
+  --mint: #dff3ed;
+  --gold: #c49a53;
+  --danger: #b94a4a;
+  --ok: #197b5c;
+  --shadow: 0 16px 44px rgba(13, 57, 63, 0.08);
+  --radius: 20px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1c20;
+  --surface: #12282d;
+  --surface2: #183238;
+  --ink: #e7f1ef;
+  --muted: #9bb0b1;
+  --line: #294348;
+  --brand: #65c3bb;
+  --brand2: #83d6ca;
+  --mint: #1c4443;
+  --gold: #d8b778;
+  --ok: #46b88e;
+  --shadow: 0 16px 44px rgba(0, 0, 0, 0.22);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  line-height: 1.7;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+.shell { max-width: 1240px; margin: auto; padding: 24px; }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.brand { display: flex; align-items: center; gap: 13px; }
+.mark {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #0a414a, #16868a);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 800 27px Alexandria;
+  box-shadow: 0 9px 22px #0b596233;
+  flex-shrink: 0;
+}
+
+.brand h1 { font: 800 20px Alexandria; margin: 0; }
+.brand p { margin: 5px 0 0; color: var(--muted); font-size: 13px; font-weight: 500; line-height: 1.7; }
+.brand p.credit strong {
+  color: var(--brand);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+[data-theme="dark"] .btn.primary { color: #09181b; }
+.btn.soft { background: var(--mint); border-color: transparent; color: var(--brand); }
+.btn.danger { color: var(--danger); }
+.btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 34px 38px;
+  background: linear-gradient(115deg, #082f38 0%, #0b5962 55%, #16817e 100%);
+  color: #fff;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  left: -85px;
+  top: -160px;
+  box-shadow: 0 0 0 34px #ffffff09, 0 0 0 72px #ffffff07;
+  pointer-events: none;
+}
+
+.eyebrow { font-size: 12px; color: #b6ded7; letter-spacing: 0.3px; font-weight: 700; }
+.hero h2 { font: 800 clamp(24px, 4vw, 36px) Alexandria; margin: 10px 0; }
+.hero p { max-width: 690px; color: #d5e9e5; margin: 0; }
+.hero-bottom { display: flex; justify-content: space-between; align-items: end; gap: 20px; position: relative; z-index: 1; }
+.hero-tag {
+  border: 1px solid #ffffff40;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #e7f5f1;
+}
+
+.grid { display: grid; gap: 16px; }
+.stats { grid-template-columns: repeat(4, 1fr); margin-bottom: 22px; }
+.stat, .panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat { padding: 19px; }
+.stat-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; }
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--mint);
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  font-size: 18px;
+}
+
+.stat strong { display: block; font: 800 27px Alexandria; margin-top: 12px; }
+.stat small { color: var(--muted); }
+
+.main-grid { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+.panel { padding: 23px; margin-bottom: 18px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; flex-wrap: wrap; }
+.panel h3 { font: 700 17px Alexandria; margin: 0; }
+.sub { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 7px; }
+.field input, .field textarea, .field select, .toolbar input, .toolbar select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  border-radius: 11px;
+  padding: 12px 13px;
+  outline: none;
+}
+
+.field input:focus, .field textarea:focus, .field select:focus, .toolbar input:focus {
+  border-color: var(--brand2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand2) 15%, transparent);
+}
+
+textarea { min-height: 125px; resize: vertical; }
+.rating-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rating-box { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface2); }
+.rating-box label { font-size: 12px; }
+.rating-box select { width: 100%; border: 0; background: transparent; color: var(--ink); font-weight: 700; outline: none; padding: 6px 2px; }
+
+.checkline { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); margin: 10px 0 16px; cursor: pointer; }
+.checkline input { accent-color: var(--brand); width: 17px; height: 17px; cursor: pointer; }
+.hint { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+.notice {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px dashed var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.toolbar { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 14px; }
+.toolbar input { flex: 1; min-width: 170px; }
+.toolbar select { width: auto; min-width: 145px; }
+
+.feedback-list { display: grid; gap: 11px; }
+.feedback { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface2); }
+.feedback-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.feedback strong { font-size: 13px; }
+.feedback time { font-size: 11px; color: var(--muted); }
+.feedback p { margin: 9px 0; color: var(--ink); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.stars { color: #bd9147; letter-spacing: 2px; }
+.empty { padding: 25px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; font-size: 13px; }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 14px 4px 25px;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+.footer a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; color: var(--brand); }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #061d22a8;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 10;
+}
+
+.modal.open { display: flex; }
+.dialog {
+  width: min(460px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 80px #0004;
+}
+
+.dialog h3 { font: 700 19px Alexandria; margin: 0 0 6px; }
+.dialog p { color: var(--muted); font-size: 12px; margin: 0 0 18px; }
+.dialog-actions { display: flex; gap: 9px; justify-content: flex-start; flex-wrap: wrap; }
+
+.admin { display: none; border: 2px solid var(--brand2); }
+.admin.visible { display: block; }
+.admin-grid { grid-template-columns: repeat(3, 1fr); }
+.admin-item { border: 1px solid var(--line); border-radius: 13px; padding: 13px; background: var(--surface2); }
+.admin-item p { font-size: 12px; color: var(--muted); margin: 7px 0; }
+
+.status {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 4px 10px;
+  background: var(--mint);
+  color: var(--brand);
+  white-space: nowrap;
+}
+.status.ok { color: var(--ok); }
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 20;
+  background: #102f35;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: 0.25s;
+  pointer-events: none;
+  font-size: 13px;
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .main-grid { grid-template-columns: 1fr; }
+  .hero-bottom { align-items: start; flex-direction: column; }
+  .admin-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .shell { padding: 14px; }
+  .top { align-items: flex-start; }
+  .brand h1 { font-size: 16px; }
+  .brand p { font-size: 11px; max-width: 270px; }
+  .mark { width: 45px; height: 45px; font-size: 22px; }
+  .actions .btn { padding: 8px 10px; font-size: 12px; }
+  .hero { padding: 25px 21px; border-radius: 20px; }
+  .stats { gap: 10px; }
+  .stat { padding: 14px; }
+  .stat strong { font-size: 22px; }
+  .stat-top { font-size: 11px; }
+  .panel { padding: 17px; }
+  .rating-row { grid-template-columns: 1fr; }
+  .toolbar select { flex: 1; }
+  .admin-grid { grid-template-columns: 1fr; }
+  .footer { display: grid; }
+}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <div class="brand">
-          <div class="logo-box" aria-hidden="true">🎓</div>
-          <div>
-            <div class="brand-title">لوحة الأثر</div>
-            <div class="brand-sub">تصميم <a href="https://profakram.tiiny.site/" target="_blank" rel="noopener noreferrer">الأستاذ الدكتور أكرم فتحى مصطفى</a> أستاذ تكنولوجيا التعليم - جامعة قنا</div>
-          </div>
-        </div>
-        <div class="header-actions">
-          <button type="button" class="btn-ghost" id="btnFacultyLogin" title="دخول عضو هيئة التدريس">
-            🔐 دخول عضو هيئة التدريس
-          </button>
-          <button type="button" class="btn-ghost" id="btnSettings" title="إعدادات الربط السحابي">
-            ☁️ إعدادات الربط
-          </button>
-          <button type="button" class="btn-ghost" id="btnExport" title="تصدير البيانات إلى CSV">
-            📥 تصدير CSV
-          </button>
-          <button type="button" class="btn-ghost" id="btnTheme" title="تبديل المظهر">
-            🌙 ليلي
-          </button>
-        </div>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">أ</div>
+      <div>
+        <h1>لوحة الأثر</h1>
+        <p class="credit">تصميم <a href="https://profakram.tiiny.site/" target="_blank" rel="noopener noreferrer"><strong>الأستاذ الدكتور أكرم فتحي مصطفى</strong></a> · أستاذ تكنولوجيا التعليم – جامعة قنا</p>
       </div>
-      <p class="hero-desc">
-        مساحة حرة وآمنة لتسجيل أثر مقرر <strong>مدخل إلى تكنولوجيا التعليم</strong> من وجهة نظرك في أستاذ المقرر، المحاضرات، والممارسات التطبيقية. يتم عرض المشاركات في اللوحة العامة بعد مراجعة واعتماد أستاذ المقرر.
-      </p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="themeBtn" type="button" aria-label="تبديل المظهر">◐ المظهر</button>
+      <button class="btn" id="backendBtn" type="button" title="إعدادات الربط السحابي (Google Sheets / API)">☁️ إعداد الربط</button>
+      <button class="btn soft" id="loginBtn" type="button">🔐 دخول عضو هيئة التدريس</button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Status Bar -->
-    <div class="status-bar">
-      <div class="status-indicator">
-        <span class="dot" id="statusDot"></span>
-        <span id="statusText">وضع التخزين المحلي الاحتياطي (اضغط إعدادات الربط للاتصال بـ Google Sheets)</span>
+  <section class="hero">
+    <div class="hero-bottom">
+      <div>
+        <div class="eyebrow">مقرر مدخل إلى تكنولوجيا التعليم · مساحة أكاديمية للحوار والتطوير المستمر</div>
+        <h2>صوتك يصنع أثراً…<br>ورأيك يطوّر التجربة التعليمية</h2>
+        <p>شارك تجربتك في المقرر، وساعدنا على فهم أثر المحاضرات والممارسات التطبيقية. تُراجع المشاركات قبل إتاحتها في اللوحة العامة، مع احترام خيار المشاركة المجهولة.</p>
       </div>
-      <div class="status-actions">
-        <button type="button" class="btn btn-secondary" id="btnSync">🔄 مزامنة الآن</button>
-      </div>
+      <div class="hero-tag">✦ النزاهة · الشفافية · التحسين المستمر</div>
     </div>
+  </section>
 
-    <!-- Faculty Moderation Panel (Visible only after faculty login) -->
-    <section class="faculty-panel" id="facultyPanel" aria-label="لوحة اعتماد الآراء لعضو هيئة التدريس">
-      <div class="faculty-header">
-        <div>
-          <h2 class="card-title" style="margin-bottom:4px;">🛡️ واجهة عضو هيئة التدريس — اعتماد ونشر آراء الطلاب</h2>
-          <span class="faculty-badge" id="pendingBadge">آراء بانتظار الموافقة: 0</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary" id="btnChangePass">🔑 تغيير كلمة المرور</button>
-          <button type="button" class="btn btn-danger" id="btnFacultyLogout">خروج من وضع الأستاذ</button>
-        </div>
-      </div>
-      <div class="pending-list" id="pendingList"></div>
-    </section>
+  <section class="grid stats" aria-label="مؤشرات المشاركة">
+    <article class="stat">
+      <div class="stat-top"><span>المشاركات المنشورة</span><span class="stat-icon">✦</span></div>
+      <strong id="publishedCount">—</strong>
+      <small>مشاركات معتمدة</small>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span>متوسط تقييم الأستاذ</span><span class="stat-icon">♙</span></div>
+      <strong id="teacherAvg">—</strong>
+      <small>من 5 درجات</small>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span>تقييم المحاضرات</span><span class="stat-icon">▤</span></div>
+      <strong id="lectureAvg">—</strong>
+      <small>من 5 درجات</small>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span>التطبيقات العملية</span><span class="stat-icon">⌘</span></div>
+      <strong id="practiceAvg">—</strong>
+      <small>من 5 درجات</small>
+    </article>
+  </section>
 
-    <!-- Stats -->
-    <section class="stats-grid" aria-label="إحصائيات الأثر المعتمدة">
-      <div class="stat-card">
+  <div class="grid main-grid">
+    <section class="panel" id="contributionPanel">
+      <div class="panel-head">
         <div>
-          <div class="stat-label">الآراء المعتمدة</div>
-          <div class="stat-value" id="statCount">0</div>
+          <h3>✍️ سجّل أثرك في المقرر</h3>
+          <p class="sub">مشاركتك إضافة مهمة لتحسين جودة التعلم.</p>
         </div>
-        <div class="stat-icon">💬</div>
+        <span class="status">مشاركة آمنة</span>
       </div>
-      <div class="stat-card">
-        <div>
-          <div class="stat-label">تقييم أستاذ المقرر</div>
-          <div class="stat-value" id="statProf">0.0</div>
+      <form id="impactForm">
+        <div class="field">
+          <label for="studentName">الاسم (اختياري)</label>
+          <input id="studentName" maxlength="80" autocomplete="name" placeholder="اكتب اسمك أو اتركه فارغاً">
         </div>
-        <div class="stat-icon">👨‍🏫</div>
-      </div>
-      <div class="stat-card">
-        <div>
-          <div class="stat-label">تقييم المحاضرات</div>
-          <div class="stat-value" id="statLec">0.0</div>
-        </div>
-        <div class="stat-icon">📚</div>
-      </div>
-      <div class="stat-card">
-        <div>
-          <div class="stat-label">تقييم الممارسات التطبيقية</div>
-          <div class="stat-value" id="statPrac">0.0</div>
-        </div>
-        <div class="stat-icon">🛠️</div>
-      </div>
-    </section>
-
-    <!-- Main Content -->
-    <section class="main-grid">
-      <!-- Form Card -->
-      <div class="card">
-        <h2 class="card-title">✍️ سجّل أثرك في المقرر</h2>
-        <div class="moderation-notice">
-          ⏳ يتم إرسال مشاركتك للمراجعة أولاً، ولن تظهر في اللوحة العامة للطلاب إلا بعد موافقة أستاذ المقرر.
-        </div>
-        <form id="impactForm">
-          <div class="form-group">
-            <label for="studentName">الاسم (اختياري)</label>
-            <input type="text" id="studentName" placeholder="اكتب اسمك هنا أو اتركه فارغاً..." maxlength="60" />
-            <label class="checkbox-row">
-              <input type="checkbox" id="isAnonymous" />
-              <span>النشر بدون إظهار الاسم (مشارك مجهول)</span>
-            </label>
-          </div>
-
-          <div class="form-group">
-            <label>تقييمك للمحاور الأساسية</label>
+        <label class="checkline">
+          <input id="anonymous" type="checkbox"> أفضّل نشر المشاركة دون إظهار اسمي
+        </label>
+        <div class="field">
+          <label>تقييم محاور المقرر</label>
+          <div class="rating-row">
             <div class="rating-box">
-              <span class="rating-label">أستاذ المقرر</span>
-              <div class="stars" data-field="professor"></div>
+              <label for="teacherRating">أستاذ المقرر</label>
+              <select id="teacherRating" required>
+                <option value="">اختر</option>
+                <option value="5">ممتاز — 5</option>
+                <option value="4">جيد جداً — 4</option>
+                <option value="3">جيد — 3</option>
+                <option value="2">مقبول — 2</option>
+                <option value="1">يحتاج إلى تحسين — 1</option>
+              </select>
             </div>
             <div class="rating-box">
-              <span class="rating-label">المحاضرات</span>
-              <div class="stars" data-field="lectures"></div>
+              <label for="lectureRating">المحاضرات</label>
+              <select id="lectureRating" required>
+                <option value="">اختر</option>
+                <option value="5">ممتاز — 5</option>
+                <option value="4">جيد جداً — 4</option>
+                <option value="3">جيد — 3</option>
+                <option value="2">مقبول — 2</option>
+                <option value="1">يحتاج إلى تحسين — 1</option>
+              </select>
             </div>
             <div class="rating-box">
-              <span class="rating-label">الممارسات التطبيقية</span>
-              <div class="stars" data-field="practices"></div>
+              <label for="practiceRating">الممارسات التطبيقية</label>
+              <select id="practiceRating" required>
+                <option value="">اختر</option>
+                <option value="5">ممتاز — 5</option>
+                <option value="4">جيد جداً — 4</option>
+                <option value="3">جيد — 3</option>
+                <option value="2">مقبول — 2</option>
+                <option value="1">يحتاج إلى تحسين — 1</option>
+              </select>
             </div>
           </div>
-
-          <div class="form-group">
-            <label for="feedbackText">وجهة نظرك وأثر المقرر *</label>
-            <textarea id="feedbackText" required placeholder="اكتب انطباعك عن المقرر، أسلوب الشرح، المحاضرات، الممارسات العملية، وأهم ما استفدت منه..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary" id="btnSubmit">📤 إرسال للمراجعة والاعتماد</button>
-        </form>
-      </div>
-
-      <!-- Feed Card -->
-      <div class="card">
-        <h2 class="card-title">📋 لوحة آثار الطلاب المعتمدة</h2>
-        <div class="toolbar">
-          <input type="text" id="searchInput" placeholder="ابحث في الآثار أو الأسماء..." />
-          <select id="filterSelect">
-            <option value="all">جميع المشاركات</option>
-            <option value="named">بأسماء الطلاب</option>
-            <option value="anonymous">بدون اسم</option>
-          </select>
-          <select id="sortSelect">
-            <option value="newest">الأحدث أولاً</option>
-            <option value="likes">الأكثر تأييداً</option>
-            <option value="rating">الأعلى تقييماً</option>
-          </select>
         </div>
-
-        <div class="feedback-list" id="feedbackList"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      لوحة الأثر — تصميم <a href="https://profakram.tiiny.site/" target="_blank" rel="noopener noreferrer">الأستاذ الدكتور أكرم فتحى مصطفى</a> أستاذ تكنولوجيا التعليم - جامعة قنا
-    </div>
-  </footer>
-
-  <!-- Faculty Login Modal -->
-  <div class="modal-backdrop" id="facultyLoginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="loginModalTitle">🔐 دخول عضو هيئة التدريس</h3>
-        <button type="button" class="modal-close" id="btnCloseLoginModal" aria-label="إغلاق">&times;</button>
-      </div>
-      <p class="modal-note">
-        أدخل كلمة مرور أستاذ المقرر لمراجعة آراء الطلاب واعتماد ما يتم نشره في الواجهة العامة للطلاب. (كلمة المرور الافتراضية الأولى: <strong>profakram</strong> ويمكنك تغييرها بعد الدخول).
-      </p>
-      <form id="facultyLoginForm">
-        <div class="form-group">
-          <label for="facultyPassInput">كلمة مرور عضو هيئة التدريس</label>
-          <input type="password" id="facultyPassInput" required placeholder="أدخل كلمة المرور..." />
+        <div class="field">
+          <label for="impactText">وجهة نظرك وأثر المقرر <span style="color:var(--danger)">*</span></label>
+          <textarea id="impactText" required minlength="15" maxlength="2500" placeholder="ما أبرز ما تعلمته؟ كيف أثّر المقرر في معارفك أو مهاراتك؟ وما مقترحاتك للتطوير؟"></textarea>
+          <div class="hint">من 15 إلى 2500 حرف. يرجى عدم تضمين بيانات شخصية أو معلومات حساسة.</div>
         </div>
-        <div class="modal-actions">
-          <button type="submit" class="btn btn-primary" style="width:auto;flex:1;">دخول إلى لوحة الاعتماد</button>
+        <button class="btn primary" id="submitBtn" type="submit">إرسال المشاركة للمراجعة ←</button>
+        <div class="notice" id="modeNotice">
+          يتم إرسال المشاركة للمراجعة أولاً، ولا تظهر في اللوحة العامة للطلاب إلا بعد اعتماد عضو هيئة التدريس.
         </div>
       </form>
-    </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>📋 لوحة آثار الطلاب المعتمدة</h3>
+          <p class="sub">المشاركات التي اجتازت مراجعة واعتماد أستاذ المقرر فقط.</p>
+        </div>
+        <span class="status" id="feedStatus">جارٍ التهيئة</span>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" placeholder="ابحث في المشاركات..." aria-label="بحث">
+        <select id="ratingFilter" aria-label="تصفية حسب التقييم">
+          <option value="all">كل التقييمات</option>
+          <option value="5">5 نجوم</option>
+          <option value="4">4 نجوم فأكثر</option>
+          <option value="3">3 نجوم فأكثر</option>
+        </select>
+      </div>
+      <div id="publicFeed" class="feedback-list"><div class="empty">جارٍ تحميل المشاركات المعتمدة…</div></div>
+    </section>
   </div>
 
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="modalTitle">☁️ إعدادات الربط السحابي (Google Sheets)</h3>
-        <button type="button" class="modal-close" id="btnCloseModal" aria-label="إغلاق">&times;</button>
+  <section class="panel admin" id="adminPanel">
+    <div class="panel-head">
+      <div>
+        <h3>🛡️ مساحة عضو هيئة التدريس</h3>
+        <p class="sub">مراجعة واعتماد أو رفض آراء الطلاب قبل نشرها في الواجهة العامة.</p>
       </div>
-      <p class="modal-note">
-        الصق رابط <strong>Web App URL</strong> الناتج من نشر كود <strong>Google Apps Script</strong> ليتم حفظ ومزامنة الآراء (المعتمدة والمعلقة) في جدول Google Sheets.
-      </p>
-      <div class="form-group">
-        <label for="scriptUrlInput">رابط Google Apps Script (Web App)</label>
-        <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/....../exec" />
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-primary" style="width:auto;flex:1;" id="btnSaveUrl">حفظ والاتصال</button>
-        <button type="button" class="btn btn-danger" id="btnClearUrl">فصل الربط</button>
+      <div class="actions">
+        <span class="status ok" id="sessionLabel">جلسة عضو هيئة التدريس نشطة</span>
+        <button class="btn sm" id="changePassBtn" type="button">🔑 تغيير الرمز</button>
+        <button class="btn sm danger" id="logoutBtn" type="button">تسجيل الخروج</button>
       </div>
     </div>
+    <div class="grid admin-grid">
+      <div class="admin-item">
+        <b>المشاركات المعلقة</b>
+        <strong id="pendingCount" style="display:block;font:800 25px Alexandria;margin-top:8px">—</strong>
+        <p>بانتظار المراجعة والقرار الأكاديمي.</p>
+      </div>
+      <div class="admin-item">
+        <b>المشاركات المعتمدة</b>
+        <strong id="adminPublished" style="display:block;font:800 25px Alexandria;margin-top:8px">—</strong>
+        <p>المحتوى المنشور في اللوحة العامة.</p>
+      </div>
+      <div class="admin-item">
+        <b>التقارير</b>
+        <p>تصدير المشاركات المعتمدة بصيغة CSV.</p>
+        <button class="btn soft sm" id="exportBtn" type="button">تنزيل تقرير CSV</button>
+      </div>
+    </div>
+    <div class="panel-head" style="margin-top:23px">
+      <div>
+        <h3>قائمة المراجعة</h3>
+        <p class="sub">لن يظهر أي رأي في الواجهة العامة للطلاب إلا بعد الضغط على «اعتماد ونشر».</p>
+      </div>
+      <button class="btn sm" id="refreshAdmin" type="button">↻ تحديث</button>
+    </div>
+    <div id="pendingFeed" class="feedback-list"><div class="empty">سجّل الدخول لتحميل المشاركات المعلقة.</div></div>
+  </section>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> لوحة الأثر · تصميم <a href="https://profakram.tiiny.site/" target="_blank" rel="noopener noreferrer">الأستاذ الدكتور أكرم فتحي مصطفى</a> – جامعة قنا.</span>
+    <span>الخصوصية والنزاهة البحثية أساس المشاركة.</span>
+  </footer>
+</div>
+
+<!-- Faculty Login Modal -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="dialog">
+    <h3 id="loginTitle">دخول عضو هيئة التدريس</h3>
+    <p id="loginDesc">أدخل رمز الدخول الخاص بعضو هيئة التدريس لمراجعة آراء الطلاب واعتماد ما يُنشر في اللوحة العامة.</p>
+    <form id="loginForm">
+      <div class="field" id="emailField">
+        <label for="email">البريد المؤسسي</label>
+        <input id="email" type="email" autocomplete="username" placeholder="profakram@university.edu">
+      </div>
+      <div class="field">
+        <label for="password">رمز المرور / كلمة المرور</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="أدخل رمز الدخول">
+      </div>
+      <div class="dialog-actions">
+        <button class="btn primary" type="submit" id="loginSubmit">دخول</button>
+        <button class="btn" type="button" id="closeLogin">إلغاء</button>
+      </div>
+    </form>
   </div>
+</div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- Cloud / API Endpoint Modal -->
+<div class="modal" id="backendModal" role="dialog" aria-modal="true" aria-labelledby="backendTitle">
+  <div class="dialog">
+    <h3 id="backendTitle">إعدادات الربط السحابي (Google Apps Script / API)</h3>
+    <p>اترك الحقل فارغاً للعمل بوضع التخزين المحلي في المتصفح، أو الصق رابط Web App / API الموحد لحفظ ومزامنة الآراء عبر الأجهزة.</p>
+    <form id="backendForm">
+      <div class="field">
+        <label for="endpointInput">رابط نقطة النهاية (اختياري)</label>
+        <input id="endpointInput" type="url" placeholder="https://script.google.com/macros/s/.../exec أو /api">
+      </div>
+      <div class="dialog-actions">
+        <button class="btn primary" type="submit">حفظ ومزامنة</button>
+        <button class="btn danger" type="button" id="clearEndpoint">إلغاء الربط</button>
+        <button class="btn" type="button" id="closeBackend">إغلاق</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-  <script>
-    const STORAGE_KEY = 'athar_board_entries_v2';
-    const LIKED_KEY = 'athar_board_liked_v2';
-    const SCRIPT_URL_KEY = 'athar_board_script_url_v2';
-    const THEME_KEY = 'athar_board_theme_v2';
-    const FACULTY_PASS_KEY = 'athar_board_faculty_pass_v2';
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    const DEFAULT_SAMPLES = [
-      {
-        id: 'sample_1',
-        name: 'سارة محمود',
-        isAnonymous: false,
-        date: '2026-12-12',
-        professor: 5,
-        lectures: 5,
-        practices: 5,
-        text: 'المقرر غيّر نظرتي تماماً لدور التكنولوجيا في التعليم. الشرح واضح جداً والتطبيقات العملية في المحاضرات ساعدتنا على فهم المفاهيم بسهولة.',
-        likes: 12,
-        status: 'approved'
-      },
-      {
-        id: 'sample_2',
-        name: 'طالب/ـة في المقرر',
-        isAnonymous: true,
-        date: '2026-12-14',
-        professor: 5,
-        lectures: 5,
-        practices: 4,
-        text: 'أكثر ما أعجبني هو التفاعل داخل المدرج وربط الجانب النظري بالممارسات الواقعية الحديثة.',
-        likes: 8,
-        status: 'approved'
-      },
-      {
-        id: 'sample_pending_1',
-        name: 'أحمد حسن',
-        isAnonymous: false,
-        date: '2026-12-16',
-        professor: 5,
-        lectures: 4,
-        practices: 5,
-        text: 'تجربة مميزة جداً في مقرر مدخل إلى تكنولوجيا التعليم، أتمنى إتاحة المزيد من الأنشطة التطبيقية.',
-        likes: 0,
-        status: 'pending'
-      }
-    ];
+<script>
+"use strict";
 
-    let entries = [];
-    let likedIds = new Set();
-    let scriptUrl = '';
-    let isFacultyLoggedIn = false;
-    const ratings = { professor: 5, lectures: 5, practices: 5 };
+const STORAGE_KEY = "athar_platform_items_v1";
+const PASSCODE_KEY = "athar_faculty_passcode_v1";
+const ENDPOINT_KEY = "athar_api_endpoint_v1";
+const DEFAULT_PASSCODE = "profakram";
 
-    // DOM Elements
-    const statusDot = document.getElementById('statusDot');
-    const statusText = document.getElementById('statusText');
-    const feedbackList = document.getElementById('feedbackList');
-    const pendingList = document.getElementById('pendingList');
-    const pendingBadge = document.getElementById('pendingBadge');
-    const facultyPanel = document.getElementById('facultyPanel');
-    const btnFacultyLogin = document.getElementById('btnFacultyLogin');
-    const facultyLoginModal = document.getElementById('facultyLoginModal');
-    const facultyLoginForm = document.getElementById('facultyLoginForm');
-    const facultyPassInput = document.getElementById('facultyPassInput');
-    const impactForm = document.getElementById('impactForm');
-    const studentNameInput = document.getElementById('studentName');
-    const isAnonymousInput = document.getElementById('isAnonymous');
-    const feedbackTextInput = document.getElementById('feedbackText');
-    const btnSubmit = document.getElementById('btnSubmit');
-    const searchInput = document.getElementById('searchInput');
-    const filterSelect = document.getElementById('filterSelect');
-    const sortSelect = document.getElementById('sortSelect');
-    const settingsModal = document.getElementById('settingsModal');
-    const scriptUrlInput = document.getElementById('scriptUrlInput');
-    const toastEl = document.getElementById('toast');
+const SEED_ITEMS = [
+  {
+    id: "seed_1",
+    display_name: "سارة محمود",
+    anonymous: false,
+    teacher_rating: 5,
+    lecture_rating: 5,
+    practice_rating: 5,
+    text: "أضاف مقرر مدخل إلى تكنولوجيا التعليم رؤية واضحة جداً لتوظيف التقنيات الحديثة في التعليم، وكان الربط بين المفاهيم النظرية والتطبيقات العملية من أبرز نقاط القوة.",
+    status: "published",
+    published_at: "2026-12-10"
+  },
+  {
+    id: "seed_2",
+    display_name: "مشارك مجهول",
+    anonymous: true,
+    teacher_rating: 5,
+    lecture_rating: 4,
+    practice_rating: 5,
+    text: "أعجبني أسلوب الشرح المنظم والتركيز على الممارسات التطبيقية التي تساعد الطالب على فهم دور تكنولوجيا التعليم بعمق بعيداً عن الحفظ النظري فقط.",
+    status: "published",
+    published_at: "2026-12-12"
+  },
+  {
+    id: "seed_pending_1",
+    display_name: "كريم أحمد",
+    anonymous: false,
+    teacher_rating: 5,
+    lecture_rating: 5,
+    practice_rating: 4,
+    text: "تجربة تعليمية ثرية ومفيدة جداً، وأتطلع إلى المزيد من الأنشطة التطبيقية الجماعية خلال الفصل الدراسي.",
+    status: "pending",
+    published_at: ""
+  }
+];
 
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      setTimeout(() => toastEl.classList.remove('show'), 3200);
+let allItems = [];
+let publishedItems = [];
+let pendingItems = [];
+let authenticated = false;
+let endpoint = "";
+
+const $ = id => document.getElementById(id);
+const toast = message => {
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 3200);
+};
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+
+function getEndpoint() {
+  return (localStorage.getItem(ENDPOINT_KEY) || "").trim();
+}
+
+function isRemoteApi(url) {
+  return Boolean(url);
+}
+
+function buildUrl(base, params = {}) {
+  const isAppsScript = /script\.google\.com/i.test(base);
+  const urlObj = new URL(base, window.location.origin);
+  Object.entries(params).forEach(([k, v]) => {
+    if (v !== undefined && v !== null) urlObj.searchParams.set(k, String(v));
+  });
+  if (isAppsScript && !urlObj.searchParams.has("resource")) {
+    urlObj.searchParams.set("resource", "impact");
+  }
+  return urlObj.toString();
+}
+
+async function apiRequest(url, options = {}) {
+  const res = await fetch(url, {
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options
+  });
+  let data = {};
+  try { data = await res.json(); } catch (_) {}
+  if (!res.ok || data.ok === false) {
+    const err = new Error(data.message || data.error || `تعذر تنفيذ الطلب (${res.status})`);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+function loadLocalItems() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (Array.isArray(raw) && raw.length) {
+      allItems = raw;
+      return;
+    }
+  } catch (_) {}
+  allItems = SEED_ITEMS.map(x => ({ ...x }));
+  saveLocalItems();
+}
+
+function saveLocalItems() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(allItems)); } catch (_) {}
+}
+
+function syncBucketsFromAll() {
+  publishedItems = allItems.filter(x => x.status === "published");
+  pendingItems = allItems.filter(x => x.status !== "published");
+}
+
+function average(items, key) {
+  const values = items.map(x => Number(x[key])).filter(n => Number.isFinite(n) && n >= 1 && n <= 5);
+  return values.length ? (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1) : "—";
+}
+
+function updateStats(items) {
+  $("publishedCount").textContent = items.length.toLocaleString("ar-EG");
+  $("teacherAvg").textContent = average(items, "teacher_rating");
+  $("lectureAvg").textContent = average(items, "lecture_rating");
+  $("practiceAvg").textContent = average(items, "practice_rating");
+  $("adminPublished").textContent = items.length.toLocaleString("ar-EG");
+}
+
+function stars(value) {
+  const n = Math.max(0, Math.min(5, Number(value) || 0));
+  return "★".repeat(n) + "☆".repeat(5 - n);
+}
+
+function renderPublic() {
+  const q = $("searchInput").value.trim().toLowerCase();
+  const min = $("ratingFilter").value;
+  const filtered = publishedItems.filter(x => {
+    const text = String(x.text || "").toLowerCase();
+    const avg = (Number(x.teacher_rating) + Number(x.lecture_rating) + Number(x.practice_rating)) / 3;
+    return (!q || text.includes(q) || String(x.display_name || "").toLowerCase().includes(q)) &&
+           (min === "all" || avg >= Number(min));
+  });
+  $("publicFeed").innerHTML = filtered.length ? filtered.map(x => `
+    <article class="feedback">
+      <div class="feedback-top">
+        <strong>${escapeHTML(x.display_name || "مشارك مجهول")}</strong>
+        <time>${escapeHTML(x.published_at || "")}</time>
+      </div>
+      <div class="stars" aria-label="تقييم متوسط">${stars(Math.round((Number(x.teacher_rating) + Number(x.lecture_rating) + Number(x.practice_rating)) / 3))}</div>
+      <p>${escapeHTML(x.text)}</p>
+    </article>
+  `).join("") : `<div class="empty">لا توجد مشاركات معتمدة تطابق البحث حالياً.</div>`;
+}
+
+function renderPending() {
+  $("pendingCount").textContent = pendingItems.length.toLocaleString("ar-EG");
+  $("pendingFeed").innerHTML = pendingItems.length ? pendingItems.map(x => `
+    <article class="feedback">
+      <div class="feedback-top">
+        <strong>${escapeHTML(x.display_name || "مشارك مجهول")}</strong>
+        <span class="status">بانتظار الموافقة</span>
+      </div>
+      <p>${escapeHTML(x.text)}</p>
+      <div class="actions">
+        <button class="btn primary sm" type="button" data-approve="${escapeHTML(x.id)}">✓ اعتماد ونشر</button>
+        <button class="btn danger sm" type="button" data-reject="${escapeHTML(x.id)}">✕ رفض</button>
+      </div>
+    </article>
+  `).join("") : `<div class="empty">لا توجد مشاركات معلقة بانتظار المراجعة.</div>`;
+}
+
+function updateModeUI() {
+  endpoint = getEndpoint();
+  const hasRemote = isRemoteApi(endpoint);
+  $("feedStatus").textContent = hasRemote ? "متصل سحابياً" : "وضع محلي (مفعل)";
+  $("feedStatus").classList.toggle("ok", true);
+  $("emailField").style.display = hasRemote ? "block" : "none";
+  $("email").required = hasRemote;
+  $("modeNotice").textContent = hasRemote
+    ? "وضع الربط السحابي نشط: تُرسل المشاركات إلى نقطة النهاية المحددة وتُعرض في اللوحة العامة بعد اعتماد عضو هيئة التدريس."
+    : "تُحفظ المشاركات وتُراجع محلياً في هذا المتصفح، ولا يظهر رأي الطالب في اللوحة العامة إلا بعد اعتماد عضو هيئة التدريس. يمكنك ربط قاعدة بيانات خارجية من زر «إعداد الربط».";
+}
+
+async function loadPublished() {
+  updateModeUI();
+  if (!isRemoteApi(endpoint)) {
+    loadLocalItems();
+    syncBucketsFromAll();
+    updateStats(publishedItems);
+    renderPublic();
+    return;
+  }
+  try {
+    const data = await apiRequest(buildUrl(endpoint, { status: "published" }));
+    publishedItems = Array.isArray(data.items) ? data.items : [];
+    $("feedStatus").textContent = "متصل سحابياً";
+    updateStats(publishedItems);
+    renderPublic();
+  } catch (e) {
+    $("feedStatus").textContent = "تعذر الاتصال";
+    $("publicFeed").innerHTML = `<div class="empty">تعذر تحميل المشاركات من الخادم السحابي.<br><small>${escapeHTML(e.message)}</small></div>`;
+    updateStats([]);
+  }
+}
+
+async function loadPending() {
+  if (!authenticated) return;
+  if (!isRemoteApi(endpoint)) {
+    syncBucketsFromAll();
+    renderPending();
+    return;
+  }
+  try {
+    const data = await apiRequest(buildUrl(endpoint, { status: "pending", admin: "1" }));
+    pendingItems = Array.isArray(data.items) ? data.items : [];
+    renderPending();
+  } catch (e) {
+    if (e.status === 401 || e.status === 403) {
+      authenticated = false;
+      $("adminPanel").classList.remove("visible");
+    }
+    toast("تعذر تحميل قائمة المراجعة: " + e.message);
+  }
+}
+
+$("impactForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("submitBtn");
+  const text = $("impactText").value.trim();
+  if (text.length < 15) {
+    toast("يرجى كتابة مشاركة لا تقل عن 15 حرفاً.");
+    return;
+  }
+
+  const isAnon = $("anonymous").checked || !$("studentName").value.trim();
+  const payload = {
+    id: "imp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    display_name: isAnon ? "مشارك مجهول" : $("studentName").value.trim(),
+    anonymous: isAnon,
+    teacher_rating: Number($("teacherRating").value),
+    lecture_rating: Number($("lectureRating").value),
+    practice_rating: Number($("practiceRating").value),
+    text,
+    status: "pending",
+    published_at: ""
+  };
+
+  btn.disabled = true;
+  btn.textContent = "جارٍ الإرسال…";
+
+  try {
+    if (!isRemoteApi(endpoint)) {
+      allItems.unshift(payload);
+      saveLocalItems();
+      syncBucketsFromAll();
+      if (authenticated) renderPending();
+      $("impactForm").reset();
+      $("studentName").disabled = false;
+      toast("تم استلام مشاركتك للمراجعة؛ لن تُنشر في اللوحة العامة إلا بعد موافقة عضو هيئة التدريس.");
+      return;
     }
 
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem(THEME_KEY, theme);
-      document.getElementById('btnTheme').textContent = theme === 'dark' ? '☀️ نهاري' : '🌙 ليلي';
-    }
+    await apiRequest(buildUrl(endpoint), {
+      method: "POST",
+      body: JSON.stringify({ action: "create", ...payload })
+    });
+    $("impactForm").reset();
+    $("studentName").disabled = false;
+    toast("تم إرسال مشاركتك للمراجعة بنجاح؛ ستُعرض بعد موافقة عضو هيئة التدريس.");
+    if (authenticated) await loadPending();
+  } catch (err) {
+    toast("لم يتم الإرسال: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "إرسال المشاركة للمراجعة ←";
+  }
+});
 
-    function setStatus(state, message) {
-      statusDot.className = 'dot';
-      if (state === 'online') statusDot.classList.add('online');
-      if (state === 'error') statusDot.classList.add('error');
-      statusText.textContent = message;
-    }
+$("anonymous").addEventListener("change", () => {
+  $("studentName").disabled = $("anonymous").checked;
+  if ($("anonymous").checked) $("studentName").value = "";
+});
 
-    function getFacultyPassword() {
-      return localStorage.getItem(FACULTY_PASS_KEY) || 'profakram';
-    }
+$("searchInput").addEventListener("input", renderPublic);
+$("ratingFilter").addEventListener("change", renderPublic);
 
-    function loadLocal() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        entries = Array.isArray(saved) && saved.length > 0
-          ? saved.map(item => ({ ...item, status: item.status === 'pending' ? 'pending' : 'approved' }))
-          : [...DEFAULT_SAMPLES];
-      } catch {
-        entries = [...DEFAULT_SAMPLES];
-      }
-      try {
-        const liked = JSON.parse(localStorage.getItem(LIKED_KEY) || '[]');
-        likedIds = new Set(Array.isArray(liked) ? liked : []);
-      } catch {
-        likedIds = new Set();
-      }
-      scriptUrl = localStorage.getItem(SCRIPT_URL_KEY) || '';
-      scriptUrlInput.value = scriptUrl;
-    }
+$("loginBtn").addEventListener("click", () => {
+  updateModeUI();
+  $("loginModal").classList.add("open");
+  setTimeout(() => $("password").focus(), 40);
+});
 
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-      localStorage.setItem(LIKED_KEY, JSON.stringify(Array.from(likedIds)));
-    }
+$("closeLogin").addEventListener("click", () => $("loginModal").classList.remove("open"));
+$("loginModal").addEventListener("click", e => {
+  if (e.target === $("loginModal")) $("loginModal").classList.remove("open");
+});
 
-    function getApprovedEntries() {
-      return entries.filter(e => e.status === 'approved');
-    }
+function getSavedPasscode() {
+  return localStorage.getItem(PASSCODE_KEY) || DEFAULT_PASSCODE;
+}
 
-    function getPendingEntries() {
-      return entries.filter(e => e.status === 'pending');
-    }
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("loginSubmit");
+  const pass = $("password").value;
+  btn.disabled = true;
 
-    function renderStarPickers() {
-      document.querySelectorAll('.stars').forEach(container => {
-        const field = container.dataset.field;
-        container.innerHTML = '';
-        for (let i = 5; i >= 1; i--) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = '★';
-          btn.setAttribute('aria-label', `${i} من 5`);
-          if (i <= ratings[field]) btn.classList.add('active');
-          btn.addEventListener('click', () => {
-            ratings[field] = i;
-            renderStarPickers();
-          });
-          container.appendChild(btn);
-        }
-      });
-    }
-
-    function avg(arr) {
-      if (!arr.length) return '0.0';
-      return (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
-    }
-
-    function updateStats() {
-      const approved = getApprovedEntries();
-      document.getElementById('statCount').textContent = approved.length;
-      document.getElementById('statProf').textContent = avg(approved.map(e => Number(e.professor) || 0));
-      document.getElementById('statLec').textContent = avg(approved.map(e => Number(e.lectures) || 0));
-      document.getElementById('statPrac').textContent = avg(approved.map(e => Number(e.practices) || 0));
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      })[s]);
-    }
-
-    function updateFacultyUI() {
-      if (isFacultyLoggedIn) {
-        facultyPanel.classList.add('open');
-        btnFacultyLogin.textContent = '🛡️ لوحة الأستاذ (نشط)';
-        btnFacultyLogin.classList.add('active-faculty');
-        renderPendingList();
+  try {
+    if (!isRemoteApi(endpoint)) {
+      if (pass === getSavedPasscode()) {
+        authenticated = true;
+        $("password").value = "";
+        $("loginModal").classList.remove("open");
+        $("adminPanel").classList.add("visible");
+        await loadPending();
+        $("adminPanel").scrollIntoView({ behavior: "smooth" });
+        toast("تم التحقق من دخول عضو هيئة التدريس.");
       } else {
-        facultyPanel.classList.remove('open');
-        btnFacultyLogin.textContent = '🔐 دخول عضو هيئة التدريس';
-        btnFacultyLogin.classList.remove('active-faculty');
+        toast("رمز الدخول غير صحيح.");
       }
+      return;
     }
 
-    function renderPendingList() {
-      const pending = getPendingEntries();
-      pendingBadge.textContent = `آراء بانتظار الموافقة: ${pending.length}`;
+    const data = await apiRequest(buildUrl(endpoint, { action: "login" }), {
+      method: "POST",
+      body: JSON.stringify({
+        action: "login",
+        email: $("email").value.trim(),
+        password: pass
+      })
+    });
+    authenticated = data.authenticated !== false;
+    $("password").value = "";
+    $("loginModal").classList.remove("open");
+    if (authenticated) {
+      $("adminPanel").classList.add("visible");
+      await loadPending();
+      $("adminPanel").scrollIntoView({ behavior: "smooth" });
+      toast("تم تسجيل الدخول بنجاح.");
+    }
+  } catch (err) {
+    toast("تعذر تسجيل الدخول: " + err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
 
-      if (!pending.length) {
-        pendingList.innerHTML = '<div class="empty-state">لا توجد آراء جديدة معلقة بانتظار الموافقة حالياً.</div>';
-        return;
-      }
+$("changePassBtn").addEventListener("click", () => {
+  if (!authenticated) return;
+  const next = prompt("أدخل رمز الدخول الجديد لعضو هيئة التدريس (4 أحرف على الأقل):");
+  if (next === null) return;
+  if (next.trim().length < 4) {
+    toast("يجب أن يكون الرمز 4 أحرف على الأقل.");
+    return;
+  }
+  localStorage.setItem(PASSCODE_KEY, next.trim());
+  toast("تم تحديث رمز الدخول بنجاح.");
+});
 
-      pendingList.innerHTML = pending.map(item => {
-        const isAnon = Boolean(item.isAnonymous);
-        const displayName = isAnon ? 'طالب/ـة في المقرر (بدون اسم)' : (item.name || 'طالب/ـة في المقرر');
-        return `
-          <div class="pending-item">
-            <div class="feedback-header" style="margin-bottom:8px;">
-              <div>
-                <div class="author-name">${escapeHtml(displayName)}</div>
-                <div class="feedback-date">${escapeHtml(item.date || '')} • بانتظار الاعتماد</div>
-              </div>
-              <div class="badges">
-                <span class="badge">الأستاذ: ${Number(item.professor) || 5}/5</span>
-                <span class="badge">المحاضرات: ${Number(item.lectures) || 5}/5</span>
-                <span class="badge">الممارسات: ${Number(item.practices) || 5}/5</span>
-              </div>
-            </div>
-            <p class="feedback-text" style="margin-bottom:8px;">${escapeHtml(item.text)}</p>
-            <div class="pending-actions">
-              <button type="button" class="btn btn-approve" data-approve-id="${escapeHtml(item.id)}">✅ موافقة ونشر في الواجهة</button>
-              <button type="button" class="btn btn-danger" data-reject-id="${escapeHtml(item.id)}">🗑️ رفض وحذف</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      pendingList.querySelectorAll('[data-approve-id]').forEach(btn => {
-        btn.addEventListener('click', () => handleApprove(btn.dataset.approveId));
+$("logoutBtn").addEventListener("click", async () => {
+  if (isRemoteApi(endpoint)) {
+    try {
+      await apiRequest(buildUrl(endpoint, { action: "logout" }), {
+        method: "POST",
+        body: JSON.stringify({ action: "logout" })
       });
-      pendingList.querySelectorAll('[data-reject-id]').forEach(btn => {
-        btn.addEventListener('click', () => handleDelete(btn.dataset.rejectId, 'تم رفض وحذف الرأي المعلق.'));
-      });
-    }
+    } catch (_) {}
+  }
+  authenticated = false;
+  pendingItems = [];
+  $("adminPanel").classList.remove("visible");
+  toast("تم إنهاء الجلسة.");
+});
 
-    async function handleApprove(id) {
-      if (!isFacultyLoggedIn) return;
-      const target = entries.find(e => e.id === id);
-      if (!target) return;
+$("refreshAdmin").addEventListener("click", loadPending);
 
-      target.status = 'approved';
-      saveLocal();
-      updateStats();
-      renderList();
-      renderPendingList();
-      showToast('تم اعتماد الرأي ونشره في لوحة الطلاب ✅');
+$("pendingFeed").addEventListener("click", async e => {
+  const approve = e.target.closest("[data-approve]");
+  const reject = e.target.closest("[data-reject]");
+  if (!approve && !reject) return;
 
-      if (scriptUrl) {
-        try {
-          await fetch(scriptUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'approve', id, status: 'approved' })
-          });
-        } catch {
-          // Local state updated
-        }
-      }
-    }
+  const id = (approve || reject).dataset.approve || (approve || reject).dataset.reject;
+  const decision = approve ? "approve" : "reject";
+  const confirmMsg = decision === "approve"
+    ? "تأكيد اعتماد هذه المشاركة ونشرها في لوحة الطلاب العامة؟"
+    : "تأكيد رفض وحذف هذه المشاركة؟";
+  if (!confirm(confirmMsg)) return;
 
-    async function handleDelete(id, toastMsg = 'تم حذف المشاركة.') {
-      if (!isFacultyLoggedIn) return;
-      entries = entries.filter(e => e.id !== id);
-      saveLocal();
-      updateStats();
-      renderList();
-      renderPendingList();
-      showToast(toastMsg);
-
-      if (scriptUrl) {
-        try {
-          await fetch(scriptUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'delete', id })
-          });
-        } catch {
-          // Local state updated
-        }
-      }
-    }
-
-    function renderList() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filter = filterSelect.value;
-      const sort = sortSelect.value;
-
-      let list = getApprovedEntries().filter(item => {
-        if (filter === 'named' && item.isAnonymous) return false;
-        if (filter === 'anonymous' && !item.isAnonymous) return false;
-        if (q) {
-          const hay = `${item.name} ${item.text}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      if (sort === 'likes') {
-        list.sort((a, b) => (Number(b.likes) || 0) - (Number(a.likes) || 0));
-      } else if (sort === 'rating') {
-        const score = e => (Number(e.professor) + Number(e.lectures) + Number(e.practices)) / 3;
-        list.sort((a, b) => score(b) - score(a));
-      }
-
-      if (!list.length) {
-        feedbackList.innerHTML = '<div class="empty-state">لا توجد مشاركات معتمدة مطابقة للبحث حالياً.</div>';
-        return;
-      }
-
-      feedbackList.innerHTML = list.map(item => {
-        const isAnon = Boolean(item.isAnonymous);
-        const displayName = isAnon ? 'طالب/ـة في المقرر' : (item.name || 'طالب/ـة في المقرر');
-        const initial = isAnon ? '؟' : displayName.trim().charAt(0);
-        const liked = likedIds.has(item.id);
-        const facultyDeleteBtn = isFacultyLoggedIn
-          ? `<button type="button" class="btn btn-danger" data-delete-approved="${escapeHtml(item.id)}">🗑️ حذف</button>`
-          : '';
-        return `
-          <article class="feedback-item">
-            <div class="feedback-header">
-              <div class="author-wrap">
-                <div class="avatar">${escapeHtml(initial)}</div>
-                <div>
-                  <div class="author-name">${escapeHtml(displayName)}</div>
-                  <div class="feedback-date">${escapeHtml(item.date || '')}</div>
-                </div>
-              </div>
-              <div class="badges">
-                <span class="badge">الأستاذ: ${Number(item.professor) || 5}/5</span>
-                <span class="badge">المحاضرات: ${Number(item.lectures) || 5}/5</span>
-                <span class="badge">الممارسات: ${Number(item.practices) || 5}/5</span>
-              </div>
-            </div>
-            <p class="feedback-text">${escapeHtml(item.text)}</p>
-            <div class="feedback-footer">
-              <button type="button" class="like-btn ${liked ? 'liked' : ''}" data-like-id="${escapeHtml(item.id)}">
-                👍 أؤيد هذا الرأي (${Number(item.likes) || 0})
-              </button>
-              ${facultyDeleteBtn}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      feedbackList.querySelectorAll('[data-like-id]').forEach(btn => {
-        btn.addEventListener('click', () => handleLike(btn.dataset.likeId));
-      });
-
-      feedbackList.querySelectorAll('[data-delete-approved]').forEach(btn => {
-        btn.addEventListener('click', () => handleDelete(btn.dataset.deleteApproved, 'تم حذف الرأي المنشور.'));
-      });
-    }
-
-    async function syncFromCloud(showMessage = false) {
-      if (!scriptUrl) {
-        setStatus('local', 'وضع التخزين المحلي الاحتياطي (اضغط إعدادات الربط للاتصال بـ Google Sheets)');
-        if (showMessage) showToast('أنت تعمل حالياً في الوضع المحلي الاحتياطي.');
-        return;
-      }
-
-      setStatus('local', 'جاري المزامنة مع Google Sheets...');
-      try {
-        const res = await fetch(`${scriptUrl}${scriptUrl.includes('?') ? '&' : '?'}action=list`, {
-          method: 'GET',
-          cache: 'no-store'
-        });
-        const json = await res.json();
-        if (json && json.ok && Array.isArray(json.data)) {
-          entries = json.data.map(item => ({ ...item, status: item.status === 'pending' ? 'pending' : 'approved' }));
-          saveLocal();
-          updateStats();
-          renderList();
-          if (isFacultyLoggedIn) renderPendingList();
-          setStatus('online', 'متصل بـ Google Sheets — يتم عرض الآراء المعتمدة والمزامنة السحابية.');
-          if (showMessage) showToast('تمت المزامنة مع Google Sheets بنجاح ✅');
-        } else {
-          throw new Error(json?.error || 'استجابة غير صالحة');
-        }
-      } catch (err) {
-        setStatus('error', 'تعذر الاتصال بـ Google Sheets — يتم عرض النسخة المحلية الاحتياطية.');
-        if (showMessage) showToast('تعذر الاتصال بالخادم، تم الاعتماد على النسخة المحلية.');
-      }
-    }
-
-    async function handleLike(id) {
-      const target = entries.find(e => e.id === id);
-      if (!target) return;
-
-      const alreadyLiked = likedIds.has(id);
-      const nextLikes = Math.max(0, (Number(target.likes) || 0) + (alreadyLiked ? -1 : 1));
-      target.likes = nextLikes;
-      if (alreadyLiked) likedIds.delete(id);
-      else likedIds.add(id);
-
-      saveLocal();
-      renderList();
-
-      if (scriptUrl) {
-        try {
-          await fetch(scriptUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'like', id, likes: nextLikes })
-          });
-        } catch {
-          // Keeps local update seamlessly
-        }
-      }
-    }
-
-    impactForm.addEventListener('submit', async e => {
-      e.preventDefault();
-      const text = feedbackTextInput.value.trim();
-      if (!text) return;
-
-      const isAnon = isAnonymousInput.checked || !studentNameInput.value.trim();
-      const entry = {
-        id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        name: isAnon ? 'طالب/ـة في المقرر' : studentNameInput.value.trim(),
-        isAnonymous: isAnon,
-        date: new Date().toISOString().split('T')[0],
-        professor: ratings.professor,
-        lectures: ratings.lectures,
-        practices: ratings.practices,
-        text,
-        likes: 0,
-        status: 'pending'
-      };
-
-      btnSubmit.disabled = true;
-      btnSubmit.textContent = 'جاري الإرسال...';
-
-      entries.unshift(entry);
-      saveLocal();
-      if (isFacultyLoggedIn) renderPendingList();
-
-      if (scriptUrl) {
-        try {
-          await fetch(scriptUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'create', entry })
-          });
-          setStatus('online', 'متصل بـ Google Sheets — تم إرسال مشاركتك للمراجعة.');
-          showToast('تم إرسال رأيك للمراجعة ولن يظهر للجميع إلا بعد موافقة أستاذ المقرر ✅');
-        } catch {
-          showToast('تم حفظ رأيك محلياً بانتظار موافقة أستاذ المقرر.');
-        }
+  try {
+    if (!isRemoteApi(endpoint)) {
+      if (decision === "approve") {
+        const today = new Date().toISOString().split("T")[0];
+        allItems = allItems.map(x => x.id === id ? { ...x, status: "published", published_at: x.published_at || today } : x);
       } else {
-        showToast('تم إرسال رأيك للمراجعة؛ سيظهر في اللوحة بعد موافقة أستاذ المقرر ✅');
+        allItems = allItems.filter(x => x.id !== id);
       }
+      saveLocalItems();
+      syncBucketsFromAll();
+      updateStats(publishedItems);
+      renderPublic();
+      renderPending();
+      toast(decision === "approve" ? "تم اعتماد المشاركة ونشرها في اللوحة العامة." : "تم رفض المشاركة وحذفها.");
+      return;
+    }
 
-      impactForm.reset();
-      studentNameInput.disabled = false;
-      ratings.professor = 5;
-      ratings.lectures = 5;
-      ratings.practices = 5;
-      renderStarPickers();
-
-      btnSubmit.disabled = false;
-      btnSubmit.textContent = '📤 إرسال للمراجعة والاعتماد';
+    await apiRequest(buildUrl(endpoint, { action: "moderate", id }), {
+      method: "POST",
+      body: JSON.stringify({ action: "moderate", id, decision })
     });
+    toast("تم تنفيذ القرار وحفظه.");
+    await Promise.all([loadPending(), loadPublished()]);
+  } catch (err) {
+    toast("لم يتم تنفيذ الإجراء: " + err.message);
+  }
+});
 
-    isAnonymousInput.addEventListener('change', () => {
-      studentNameInput.disabled = isAnonymousInput.checked;
-      if (isAnonymousInput.checked) studentNameInput.value = '';
-    });
-
-    // Faculty Login & Controls
-    btnFacultyLogin.addEventListener('click', () => {
-      if (isFacultyLoggedIn) {
-        facultyPanel.scrollIntoView({ behavior: 'smooth' });
-        renderPendingList();
-        return;
-      }
-      facultyPassInput.value = '';
-      facultyLoginModal.classList.add('open');
-      setTimeout(() => facultyPassInput.focus(), 50);
-    });
-
-    document.getElementById('btnCloseLoginModal').addEventListener('click', () => {
-      facultyLoginModal.classList.remove('open');
-    });
-
-    facultyLoginModal.addEventListener('click', e => {
-      if (e.target === facultyLoginModal) facultyLoginModal.classList.remove('open');
-    });
-
-    facultyLoginForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const entered = facultyPassInput.value;
-      if (entered === getFacultyPassword()) {
-        isFacultyLoggedIn = true;
-        facultyLoginModal.classList.remove('open');
-        updateFacultyUI();
-        renderList();
-        showToast('مرحباً أستاذ أكرم — تم تفعيل واجهة مراجعة واعتماد الآراء ✅');
-      } else {
-        showToast('كلمة المرور غير صحيحة ❌');
-      }
-    });
-
-    document.getElementById('btnFacultyLogout').addEventListener('click', () => {
-      isFacultyLoggedIn = false;
-      updateFacultyUI();
-      renderList();
-      showToast('تم الخروج من واجهة عضو هيئة التدريس.');
-    });
-
-    document.getElementById('btnChangePass').addEventListener('click', () => {
-      if (!isFacultyLoggedIn) return;
-      const nextPass = prompt('أدخل كلمة المرور الجديدة لعضو هيئة التدريس (4 أحرف على الأقل):');
-      if (nextPass && nextPass.trim().length >= 4) {
-        localStorage.setItem(FACULTY_PASS_KEY, nextPass.trim());
-        showToast('تم تحديث كلمة المرور بنجاح ✅');
-      } else if (nextPass !== null) {
-        showToast('يجب أن تتكون كلمة المرور من 4 أحرف على الأقل.');
-      }
-    });
-
-    searchInput.addEventListener('input', renderList);
-    filterSelect.addEventListener('change', renderList);
-    sortSelect.addEventListener('change', renderList);
-
-    document.getElementById('btnTheme').addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      setTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
-    document.getElementById('btnSync').addEventListener('click', () => syncFromCloud(true));
-
-    document.getElementById('btnSettings').addEventListener('click', () => {
-      scriptUrlInput.value = scriptUrl;
-      settingsModal.classList.add('open');
-    });
-
-    document.getElementById('btnCloseModal').addEventListener('click', () => {
-      settingsModal.classList.remove('open');
-    });
-
-    settingsModal.addEventListener('click', e => {
-      if (e.target === settingsModal) settingsModal.classList.remove('open');
-    });
-
-    document.getElementById('btnSaveUrl').addEventListener('click', () => {
-      const val = scriptUrlInput.value.trim();
-      scriptUrl = val;
-      if (val) {
-        localStorage.setItem(SCRIPT_URL_KEY, val);
-        settingsModal.classList.remove('open');
-        syncFromCloud(true);
-      } else {
-        localStorage.removeItem(SCRIPT_URL_KEY);
-        setStatus('local', 'وضع التخزين المحلي الاحتياطي (اضغط إعدادات الربط للاتصال بـ Google Sheets)');
-        settingsModal.classList.remove('open');
-        showToast('تم التحويل إلى الوضع المحلي.');
-      }
-    });
-
-    document.getElementById('btnClearUrl').addEventListener('click', () => {
-      scriptUrl = '';
-      scriptUrlInput.value = '';
-      localStorage.removeItem(SCRIPT_URL_KEY);
-      setStatus('local', 'وضع التخزين المحلي الاحتياطي (اضغط إعدادات الربط للاتصال بـ Google Sheets)');
-      settingsModal.classList.remove('open');
-      showToast('تم فصل الربط السحابي.');
-    });
-
-    document.getElementById('btnExport').addEventListener('click', () => {
-      const approved = getApprovedEntries();
-      const headers = ['المعرف', 'الحالة', 'الاسم', 'بدون اسم', 'التاريخ', 'تقييم الأستاذ', 'تقييم المحاضرات', 'تقييم الممارسات', 'وجهة النظر', 'التأييدات'];
-      const rows = approved.map(e => [
-        e.id, 'معتمد', e.name, e.isAnonymous ? 'نعم' : 'لا', e.date,
-        e.professor, e.lectures, e.practices,
-        String(e.text || '').replace(/\r?\n/g, ' '), e.likes || 0
+$("exportBtn").addEventListener("click", async () => {
+  try {
+    if (!isRemoteApi(endpoint)) {
+      const headers = ["المعرف", "الاسم الظاهر", "مجهول", "تقييم الأستاذ", "تقييم المحاضرات", "تقييم الممارسات", "تاريخ النشر", "وجهة النظر"];
+      const rows = publishedItems.map(x => [
+        x.id,
+        x.display_name,
+        x.anonymous ? "نعم" : "لا",
+        x.teacher_rating,
+        x.lecture_rating,
+        x.practice_rating,
+        x.published_at || "",
+        String(x.text || "").replace(/?
+/g, " ")
       ]);
-      const csv = '\uFEFF' + [headers, ...rows]
-        .map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
-        .join('\n');
-
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const csv = "﻿" + [headers, ...rows]
+        .map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("
+");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
-      a.download = `لوحة_الأثر_المعتمدة_${new Date().toISOString().split('T')[0]}.csv`;
-      document.body.appendChild(a);
+      a.download = `academic-impact-report-${new Date().toISOString().split("T")[0]}.csv`;
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('تم تصدير الآراء المعتمدة إلى CSV بنجاح 📥');
-    });
+      toast("تم تنزيل تقرير CSV للمشاركات المعتمدة.");
+      return;
+    }
 
-    // Init
-    const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
-    setTheme(savedTheme);
-    loadLocal();
-    renderStarPickers();
-    updateStats();
-    renderList();
-    updateFacultyUI();
-    if (scriptUrl) syncFromCloud(false);
-  </script>
+    const response = await fetch(buildUrl(endpoint, { action: "export" }), { credentials: "same-origin" });
+    if (!response.ok) throw new Error("رفض الخادم عملية التصدير");
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "academic-impact-report.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    toast("تعذر التصدير: " + err.message);
+  }
+});
+
+// Backend endpoint modal handlers
+$("backendBtn").addEventListener("click", () => {
+  $("endpointInput").value = getEndpoint();
+  $("backendModal").classList.add("open");
+});
+$("closeBackend").addEventListener("click", () => $("backendModal").classList.remove("open"));
+$("backendModal").addEventListener("click", e => {
+  if (e.target === $("backendModal")) $("backendModal").classList.remove("open");
+});
+$("backendForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const val = $("endpointInput").value.trim();
+  if (val) localStorage.setItem(ENDPOINT_KEY, val);
+  else localStorage.removeItem(ENDPOINT_KEY);
+  $("backendModal").classList.remove("open");
+  authenticated = false;
+  $("adminPanel").classList.remove("visible");
+  await loadPublished();
+  toast(val ? "تم حفظ رابط الربط السحابي وتحديث البيانات." : "تم التحويل إلى وضع التخزين المحلي.");
+});
+$("clearEndpoint").addEventListener("click", async () => {
+  localStorage.removeItem(ENDPOINT_KEY);
+  $("endpointInput").value = "";
+  $("backendModal").classList.remove("open");
+  authenticated = false;
+  $("adminPanel").classList.remove("visible");
+  await loadPublished();
+  toast("تم إلغاء الربط السحابي والعودة للوضع المحلي.");
+});
+
+$("themeBtn").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("impact-theme", next); } catch (_) {}
+});
+
+try {
+  const theme = localStorage.getItem("impact-theme");
+  if (theme === "dark") document.documentElement.dataset.theme = "dark";
+} catch (_) {}
+
+$("year").textContent = new Date().getFullYear();
+(async () => {
+  await loadPublished();
+})();
+</script>
 </body>
 </html>
