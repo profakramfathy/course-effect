@@ -158,6 +158,12 @@
       transform: translateY(-1px);
     }
 
+    .btn-ghost.active-faculty {
+      background: #2ec4b6;
+      color: #072026;
+      border-color: #2ec4b6;
+    }
+
     .hero-desc {
       max-width: 780px;
       font-size: 1rem;
@@ -215,7 +221,7 @@
     /* Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
@@ -247,6 +253,63 @@
     .stat-icon {
       font-size: 1.7rem;
       opacity: 0.9;
+    }
+
+    /* Faculty Moderation Panel */
+    .faculty-panel {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--secondary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .faculty-panel.open {
+      display: block;
+    }
+
+    .faculty-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faculty-badge {
+      background: rgba(22, 125, 142, 0.14);
+      color: var(--primary);
+      border: 1px solid var(--secondary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .pending-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pending-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .pending-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
     /* Layout */
@@ -282,6 +345,17 @@
       gap: 8px;
     }
 
+    .moderation-notice {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
     /* Form */
     .form-group {
       margin-bottom: 14px;
@@ -296,6 +370,7 @@
 
     input[type="text"],
     input[type="url"],
+    input[type="password"],
     textarea,
     select {
       width: 100%;
@@ -417,6 +492,13 @@
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
       transform: translateY(-1px);
+    }
+
+    .btn-approve {
+      background: var(--success);
+      color: #fff;
+      padding: 6px 14px;
+      font-size: 0.84rem;
     }
 
     .btn-secondary {
@@ -542,6 +624,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
       border-top: 1px solid var(--border);
       padding-top: 10px;
     }
@@ -680,6 +764,9 @@
           </div>
         </div>
         <div class="header-actions">
+          <button type="button" class="btn-ghost" id="btnFacultyLogin" title="دخول عضو هيئة التدريس">
+            🔐 دخول عضو هيئة التدريس
+          </button>
           <button type="button" class="btn-ghost" id="btnSettings" title="إعدادات الربط السحابي">
             ☁️ إعدادات الربط
           </button>
@@ -692,7 +779,7 @@
         </div>
       </div>
       <p class="hero-desc">
-        مساحة حرة وآمنة لتسجيل أثر مقرر <strong>مدخل إلى تكنولوجيا التعليم</strong> من وجهة نظرك في أستاذ المقرر، المحاضرات، والممارسات التطبيقية. يمكنك كتابة اسمك أو اختيار المشاركة بدون اسم.
+        مساحة حرة وآمنة لتسجيل أثر مقرر <strong>مدخل إلى تكنولوجيا التعليم</strong> من وجهة نظرك في أستاذ المقرر، المحاضرات، والممارسات التطبيقية. يتم عرض المشاركات في اللوحة العامة بعد مراجعة واعتماد أستاذ المقرر.
       </p>
     </div>
   </header>
@@ -709,11 +796,26 @@
       </div>
     </div>
 
+    <!-- Faculty Moderation Panel (Visible only after faculty login) -->
+    <section class="faculty-panel" id="facultyPanel" aria-label="لوحة اعتماد الآراء لعضو هيئة التدريس">
+      <div class="faculty-header">
+        <div>
+          <h2 class="card-title" style="margin-bottom:4px;">🛡️ واجهة عضو هيئة التدريس — اعتماد ونشر آراء الطلاب</h2>
+          <span class="faculty-badge" id="pendingBadge">آراء بانتظار الموافقة: 0</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" id="btnChangePass">🔑 تغيير كلمة المرور</button>
+          <button type="button" class="btn btn-danger" id="btnFacultyLogout">خروج من وضع الأستاذ</button>
+        </div>
+      </div>
+      <div class="pending-list" id="pendingList"></div>
+    </section>
+
     <!-- Stats -->
-    <section class="stats-grid" aria-label="إحصائيات الأثر">
+    <section class="stats-grid" aria-label="إحصائيات الأثر المعتمدة">
       <div class="stat-card">
         <div>
-          <div class="stat-label">إجمالي المشاركات</div>
+          <div class="stat-label">الآراء المعتمدة</div>
           <div class="stat-value" id="statCount">0</div>
         </div>
         <div class="stat-icon">💬</div>
@@ -746,6 +848,9 @@
       <!-- Form Card -->
       <div class="card">
         <h2 class="card-title">✍️ سجّل أثرك في المقرر</h2>
+        <div class="moderation-notice">
+          ⏳ يتم إرسال مشاركتك للمراجعة أولاً، ولن تظهر في اللوحة العامة للطلاب إلا بعد موافقة أستاذ المقرر.
+        </div>
         <form id="impactForm">
           <div class="form-group">
             <label for="studentName">الاسم (اختياري)</label>
@@ -777,13 +882,13 @@
             <textarea id="feedbackText" required placeholder="اكتب انطباعك عن المقرر، أسلوب الشرح، المحاضرات، الممارسات العملية، وأهم ما استفدت منه..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" id="btnSubmit">🚀 نشر الأثر في اللوحة</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmit">📤 إرسال للمراجعة والاعتماد</button>
         </form>
       </div>
 
       <!-- Feed Card -->
       <div class="card">
-        <h2 class="card-title">📋 لوحة آثار الطلاب</h2>
+        <h2 class="card-title">📋 لوحة آثار الطلاب المعتمدة</h2>
         <div class="toolbar">
           <input type="text" id="searchInput" placeholder="ابحث في الآثار أو الأسماء..." />
           <select id="filterSelect">
@@ -809,6 +914,28 @@
     </div>
   </footer>
 
+  <!-- Faculty Login Modal -->
+  <div class="modal-backdrop" id="facultyLoginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">🔐 دخول عضو هيئة التدريس</h3>
+        <button type="button" class="modal-close" id="btnCloseLoginModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <p class="modal-note">
+        أدخل كلمة مرور أستاذ المقرر لمراجعة آراء الطلاب واعتماد ما يتم نشره في الواجهة العامة للطلاب. (كلمة المرور الافتراضية الأولى: <strong>profakram</strong> ويمكنك تغييرها بعد الدخول).
+      </p>
+      <form id="facultyLoginForm">
+        <div class="form-group">
+          <label for="facultyPassInput">كلمة مرور عضو هيئة التدريس</label>
+          <input type="password" id="facultyPassInput" required placeholder="أدخل كلمة المرور..." />
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" style="width:auto;flex:1;">دخول إلى لوحة الاعتماد</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
@@ -817,7 +944,7 @@
         <button type="button" class="modal-close" id="btnCloseModal" aria-label="إغلاق">&times;</button>
       </div>
       <p class="modal-note">
-        الصق رابط <strong>Web App URL</strong> الناتج من نشر كود <strong>Google Apps Script</strong> ليتم حفظ وعرض آراء جميع الطلاب تلقائياً في جدول Google Sheets. عند ترك الحقل فارغاً سيعمل الموقع في الوضع المحلي الاحتياطي.
+        الصق رابط <strong>Web App URL</strong> الناتج من نشر كود <strong>Google Apps Script</strong> ليتم حفظ ومزامنة الآراء (المعتمدة والمعلقة) في جدول Google Sheets.
       </p>
       <div class="form-group">
         <label for="scriptUrlInput">رابط Google Apps Script (Web App)</label>
@@ -833,10 +960,11 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = 'athar_board_entries_v1';
-    const LIKED_KEY = 'athar_board_liked_v1';
-    const SCRIPT_URL_KEY = 'athar_board_script_url_v1';
-    const THEME_KEY = 'athar_board_theme_v1';
+    const STORAGE_KEY = 'athar_board_entries_v2';
+    const LIKED_KEY = 'athar_board_liked_v2';
+    const SCRIPT_URL_KEY = 'athar_board_script_url_v2';
+    const THEME_KEY = 'athar_board_theme_v2';
+    const FACULTY_PASS_KEY = 'athar_board_faculty_pass_v2';
 
     const DEFAULT_SAMPLES = [
       {
@@ -848,7 +976,8 @@
         lectures: 5,
         practices: 5,
         text: 'المقرر غيّر نظرتي تماماً لدور التكنولوجيا في التعليم. الشرح واضح جداً والتطبيقات العملية في المحاضرات ساعدتنا على فهم المفاهيم بسهولة.',
-        likes: 12
+        likes: 12,
+        status: 'approved'
       },
       {
         id: 'sample_2',
@@ -859,19 +988,40 @@
         lectures: 5,
         practices: 4,
         text: 'أكثر ما أعجبني هو التفاعل داخل المدرج وربط الجانب النظري بالممارسات الواقعية الحديثة.',
-        likes: 8
+        likes: 8,
+        status: 'approved'
+      },
+      {
+        id: 'sample_pending_1',
+        name: 'أحمد حسن',
+        isAnonymous: false,
+        date: '2026-12-16',
+        professor: 5,
+        lectures: 4,
+        practices: 5,
+        text: 'تجربة مميزة جداً في مقرر مدخل إلى تكنولوجيا التعليم، أتمنى إتاحة المزيد من الأنشطة التطبيقية.',
+        likes: 0,
+        status: 'pending'
       }
     ];
 
     let entries = [];
     let likedIds = new Set();
     let scriptUrl = '';
+    let isFacultyLoggedIn = false;
     const ratings = { professor: 5, lectures: 5, practices: 5 };
 
     // DOM Elements
     const statusDot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
     const feedbackList = document.getElementById('feedbackList');
+    const pendingList = document.getElementById('pendingList');
+    const pendingBadge = document.getElementById('pendingBadge');
+    const facultyPanel = document.getElementById('facultyPanel');
+    const btnFacultyLogin = document.getElementById('btnFacultyLogin');
+    const facultyLoginModal = document.getElementById('facultyLoginModal');
+    const facultyLoginForm = document.getElementById('facultyLoginForm');
+    const facultyPassInput = document.getElementById('facultyPassInput');
     const impactForm = document.getElementById('impactForm');
     const studentNameInput = document.getElementById('studentName');
     const isAnonymousInput = document.getElementById('isAnonymous');
@@ -903,10 +1053,16 @@
       statusText.textContent = message;
     }
 
+    function getFacultyPassword() {
+      return localStorage.getItem(FACULTY_PASS_KEY) || 'profakram';
+    }
+
     function loadLocal() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        entries = Array.isArray(saved) && saved.length > 0 ? saved : [...DEFAULT_SAMPLES];
+        entries = Array.isArray(saved) && saved.length > 0
+          ? saved.map(item => ({ ...item, status: item.status === 'pending' ? 'pending' : 'approved' }))
+          : [...DEFAULT_SAMPLES];
       } catch {
         entries = [...DEFAULT_SAMPLES];
       }
@@ -923,6 +1079,14 @@
     function saveLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
       localStorage.setItem(LIKED_KEY, JSON.stringify(Array.from(likedIds)));
+    }
+
+    function getApprovedEntries() {
+      return entries.filter(e => e.status === 'approved');
+    }
+
+    function getPendingEntries() {
+      return entries.filter(e => e.status === 'pending');
     }
 
     function renderStarPickers() {
@@ -950,10 +1114,11 @@
     }
 
     function updateStats() {
-      document.getElementById('statCount').textContent = entries.length;
-      document.getElementById('statProf').textContent = avg(entries.map(e => Number(e.professor) || 0));
-      document.getElementById('statLec').textContent = avg(entries.map(e => Number(e.lectures) || 0));
-      document.getElementById('statPrac').textContent = avg(entries.map(e => Number(e.practices) || 0));
+      const approved = getApprovedEntries();
+      document.getElementById('statCount').textContent = approved.length;
+      document.getElementById('statProf').textContent = avg(approved.map(e => Number(e.professor) || 0));
+      document.getElementById('statLec').textContent = avg(approved.map(e => Number(e.lectures) || 0));
+      document.getElementById('statPrac').textContent = avg(approved.map(e => Number(e.practices) || 0));
     }
 
     function escapeHtml(str) {
@@ -966,12 +1131,114 @@
       })[s]);
     }
 
+    function updateFacultyUI() {
+      if (isFacultyLoggedIn) {
+        facultyPanel.classList.add('open');
+        btnFacultyLogin.textContent = '🛡️ لوحة الأستاذ (نشط)';
+        btnFacultyLogin.classList.add('active-faculty');
+        renderPendingList();
+      } else {
+        facultyPanel.classList.remove('open');
+        btnFacultyLogin.textContent = '🔐 دخول عضو هيئة التدريس';
+        btnFacultyLogin.classList.remove('active-faculty');
+      }
+    }
+
+    function renderPendingList() {
+      const pending = getPendingEntries();
+      pendingBadge.textContent = `آراء بانتظار الموافقة: ${pending.length}`;
+
+      if (!pending.length) {
+        pendingList.innerHTML = '<div class="empty-state">لا توجد آراء جديدة معلقة بانتظار الموافقة حالياً.</div>';
+        return;
+      }
+
+      pendingList.innerHTML = pending.map(item => {
+        const isAnon = Boolean(item.isAnonymous);
+        const displayName = isAnon ? 'طالب/ـة في المقرر (بدون اسم)' : (item.name || 'طالب/ـة في المقرر');
+        return `
+          <div class="pending-item">
+            <div class="feedback-header" style="margin-bottom:8px;">
+              <div>
+                <div class="author-name">${escapeHtml(displayName)}</div>
+                <div class="feedback-date">${escapeHtml(item.date || '')} • بانتظار الاعتماد</div>
+              </div>
+              <div class="badges">
+                <span class="badge">الأستاذ: ${Number(item.professor) || 5}/5</span>
+                <span class="badge">المحاضرات: ${Number(item.lectures) || 5}/5</span>
+                <span class="badge">الممارسات: ${Number(item.practices) || 5}/5</span>
+              </div>
+            </div>
+            <p class="feedback-text" style="margin-bottom:8px;">${escapeHtml(item.text)}</p>
+            <div class="pending-actions">
+              <button type="button" class="btn btn-approve" data-approve-id="${escapeHtml(item.id)}">✅ موافقة ونشر في الواجهة</button>
+              <button type="button" class="btn btn-danger" data-reject-id="${escapeHtml(item.id)}">🗑️ رفض وحذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      pendingList.querySelectorAll('[data-approve-id]').forEach(btn => {
+        btn.addEventListener('click', () => handleApprove(btn.dataset.approveId));
+      });
+      pendingList.querySelectorAll('[data-reject-id]').forEach(btn => {
+        btn.addEventListener('click', () => handleDelete(btn.dataset.rejectId, 'تم رفض وحذف الرأي المعلق.'));
+      });
+    }
+
+    async function handleApprove(id) {
+      if (!isFacultyLoggedIn) return;
+      const target = entries.find(e => e.id === id);
+      if (!target) return;
+
+      target.status = 'approved';
+      saveLocal();
+      updateStats();
+      renderList();
+      renderPendingList();
+      showToast('تم اعتماد الرأي ونشره في لوحة الطلاب ✅');
+
+      if (scriptUrl) {
+        try {
+          await fetch(scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'approve', id, status: 'approved' })
+          });
+        } catch {
+          // Local state updated
+        }
+      }
+    }
+
+    async function handleDelete(id, toastMsg = 'تم حذف المشاركة.') {
+      if (!isFacultyLoggedIn) return;
+      entries = entries.filter(e => e.id !== id);
+      saveLocal();
+      updateStats();
+      renderList();
+      renderPendingList();
+      showToast(toastMsg);
+
+      if (scriptUrl) {
+        try {
+          await fetch(scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'delete', id })
+          });
+        } catch {
+          // Local state updated
+        }
+      }
+    }
+
     function renderList() {
       const q = searchInput.value.trim().toLowerCase();
       const filter = filterSelect.value;
       const sort = sortSelect.value;
 
-      let list = entries.filter(item => {
+      let list = getApprovedEntries().filter(item => {
         if (filter === 'named' && item.isAnonymous) return false;
         if (filter === 'anonymous' && !item.isAnonymous) return false;
         if (q) {
@@ -989,7 +1256,7 @@
       }
 
       if (!list.length) {
-        feedbackList.innerHTML = '<div class="empty-state">لا توجد مشاركات مطابقة للبحث حالياً. كن أول من يضيف أثره!</div>';
+        feedbackList.innerHTML = '<div class="empty-state">لا توجد مشاركات معتمدة مطابقة للبحث حالياً.</div>';
         return;
       }
 
@@ -998,6 +1265,9 @@
         const displayName = isAnon ? 'طالب/ـة في المقرر' : (item.name || 'طالب/ـة في المقرر');
         const initial = isAnon ? '؟' : displayName.trim().charAt(0);
         const liked = likedIds.has(item.id);
+        const facultyDeleteBtn = isFacultyLoggedIn
+          ? `<button type="button" class="btn btn-danger" data-delete-approved="${escapeHtml(item.id)}">🗑️ حذف</button>`
+          : '';
         return `
           <article class="feedback-item">
             <div class="feedback-header">
@@ -1019,6 +1289,7 @@
               <button type="button" class="like-btn ${liked ? 'liked' : ''}" data-like-id="${escapeHtml(item.id)}">
                 👍 أؤيد هذا الرأي (${Number(item.likes) || 0})
               </button>
+              ${facultyDeleteBtn}
             </div>
           </article>
         `;
@@ -1026,6 +1297,10 @@
 
       feedbackList.querySelectorAll('[data-like-id]').forEach(btn => {
         btn.addEventListener('click', () => handleLike(btn.dataset.likeId));
+      });
+
+      feedbackList.querySelectorAll('[data-delete-approved]').forEach(btn => {
+        btn.addEventListener('click', () => handleDelete(btn.dataset.deleteApproved, 'تم حذف الرأي المنشور.'));
       });
     }
 
@@ -1044,11 +1319,12 @@
         });
         const json = await res.json();
         if (json && json.ok && Array.isArray(json.data)) {
-          entries = json.data;
+          entries = json.data.map(item => ({ ...item, status: item.status === 'pending' ? 'pending' : 'approved' }));
           saveLocal();
           updateStats();
           renderList();
-          setStatus('online', 'متصل بـ Google Sheets — يتم عرض ومزامنة ردود جميع الطلاب.');
+          if (isFacultyLoggedIn) renderPendingList();
+          setStatus('online', 'متصل بـ Google Sheets — يتم عرض الآراء المعتمدة والمزامنة السحابية.');
           if (showMessage) showToast('تمت المزامنة مع Google Sheets بنجاح ✅');
         } else {
           throw new Error(json?.error || 'استجابة غير صالحة');
@@ -1100,16 +1376,16 @@
         lectures: ratings.lectures,
         practices: ratings.practices,
         text,
-        likes: 0
+        likes: 0,
+        status: 'pending'
       };
 
       btnSubmit.disabled = true;
-      btnSubmit.textContent = 'جاري النشر...';
+      btnSubmit.textContent = 'جاري الإرسال...';
 
       entries.unshift(entry);
       saveLocal();
-      updateStats();
-      renderList();
+      if (isFacultyLoggedIn) renderPendingList();
 
       if (scriptUrl) {
         try {
@@ -1118,13 +1394,13 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ action: 'create', entry })
           });
-          setStatus('online', 'متصل بـ Google Sheets — تم حفظ مشاركتك سحابياً.');
-          showToast('تم نشر أثرك وحفظه في Google Sheets بنجاح ✅');
+          setStatus('online', 'متصل بـ Google Sheets — تم إرسال مشاركتك للمراجعة.');
+          showToast('تم إرسال رأيك للمراجعة ولن يظهر للجميع إلا بعد موافقة أستاذ المقرر ✅');
         } catch {
-          showToast('تم الحفظ محلياً (تعذر الإرسال السحابي حالياً).');
+          showToast('تم حفظ رأيك محلياً بانتظار موافقة أستاذ المقرر.');
         }
       } else {
-        showToast('تم نشر أثرك محلياً بنجاح ✅');
+        showToast('تم إرسال رأيك للمراجعة؛ سيظهر في اللوحة بعد موافقة أستاذ المقرر ✅');
       }
 
       impactForm.reset();
@@ -1135,12 +1411,64 @@
       renderStarPickers();
 
       btnSubmit.disabled = false;
-      btnSubmit.textContent = '🚀 نشر الأثر في اللوحة';
+      btnSubmit.textContent = '📤 إرسال للمراجعة والاعتماد';
     });
 
     isAnonymousInput.addEventListener('change', () => {
       studentNameInput.disabled = isAnonymousInput.checked;
       if (isAnonymousInput.checked) studentNameInput.value = '';
+    });
+
+    // Faculty Login & Controls
+    btnFacultyLogin.addEventListener('click', () => {
+      if (isFacultyLoggedIn) {
+        facultyPanel.scrollIntoView({ behavior: 'smooth' });
+        renderPendingList();
+        return;
+      }
+      facultyPassInput.value = '';
+      facultyLoginModal.classList.add('open');
+      setTimeout(() => facultyPassInput.focus(), 50);
+    });
+
+    document.getElementById('btnCloseLoginModal').addEventListener('click', () => {
+      facultyLoginModal.classList.remove('open');
+    });
+
+    facultyLoginModal.addEventListener('click', e => {
+      if (e.target === facultyLoginModal) facultyLoginModal.classList.remove('open');
+    });
+
+    facultyLoginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const entered = facultyPassInput.value;
+      if (entered === getFacultyPassword()) {
+        isFacultyLoggedIn = true;
+        facultyLoginModal.classList.remove('open');
+        updateFacultyUI();
+        renderList();
+        showToast('مرحباً أستاذ أكرم — تم تفعيل واجهة مراجعة واعتماد الآراء ✅');
+      } else {
+        showToast('كلمة المرور غير صحيحة ❌');
+      }
+    });
+
+    document.getElementById('btnFacultyLogout').addEventListener('click', () => {
+      isFacultyLoggedIn = false;
+      updateFacultyUI();
+      renderList();
+      showToast('تم الخروج من واجهة عضو هيئة التدريس.');
+    });
+
+    document.getElementById('btnChangePass').addEventListener('click', () => {
+      if (!isFacultyLoggedIn) return;
+      const nextPass = prompt('أدخل كلمة المرور الجديدة لعضو هيئة التدريس (4 أحرف على الأقل):');
+      if (nextPass && nextPass.trim().length >= 4) {
+        localStorage.setItem(FACULTY_PASS_KEY, nextPass.trim());
+        showToast('تم تحديث كلمة المرور بنجاح ✅');
+      } else if (nextPass !== null) {
+        showToast('يجب أن تتكون كلمة المرور من 4 أحرف على الأقل.');
+      }
     });
 
     searchInput.addEventListener('input', renderList);
@@ -1192,9 +1520,10 @@
     });
 
     document.getElementById('btnExport').addEventListener('click', () => {
-      const headers = ['المعرف', 'الاسم', 'بدون اسم', 'التاريخ', 'تقييم الأستاذ', 'تقييم المحاضرات', 'تقييم الممارسات', 'وجهة النظر', 'التأييدات'];
-      const rows = entries.map(e => [
-        e.id, e.name, e.isAnonymous ? 'نعم' : 'لا', e.date,
+      const approved = getApprovedEntries();
+      const headers = ['المعرف', 'الحالة', 'الاسم', 'بدون اسم', 'التاريخ', 'تقييم الأستاذ', 'تقييم المحاضرات', 'تقييم الممارسات', 'وجهة النظر', 'التأييدات'];
+      const rows = approved.map(e => [
+        e.id, 'معتمد', e.name, e.isAnonymous ? 'نعم' : 'لا', e.date,
         e.professor, e.lectures, e.practices,
         String(e.text || '').replace(/\r?\n/g, ' '), e.likes || 0
       ]);
@@ -1206,12 +1535,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `لوحة_الأثر_${new Date().toISOString().split('T')[0]}.csv`;
+      a.download = `لوحة_الأثر_المعتمدة_${new Date().toISOString().split('T')[0]}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('تم تصدير ملف CSV بنجاح 📥');
+      showToast('تم تصدير الآراء المعتمدة إلى CSV بنجاح 📥');
     });
 
     // Init
@@ -1221,6 +1550,7 @@
     renderStarPickers();
     updateStats();
     renderList();
+    updateFacultyUI();
     if (scriptUrl) syncFromCloud(false);
   </script>
 </body>
