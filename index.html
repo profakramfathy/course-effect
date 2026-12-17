@@ -642,12 +642,26 @@ function buildUrl(base, params = {}) {
   return urlObj.toString();
 }
 
+let sessionToken = "";
+function isSameOrigin(url) {
+  try { return new URL(url, location.origin).origin === location.origin; } catch (_) { return false; }
+}
 async function apiRequest(url, options = {}) {
-  const res = await fetch(url, {
-    credentials: "same-origin",
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-    ...options
-  });
+  const same = isSameOrigin(url);
+  const headers = { ...(options.headers || {}) };
+  if (same) {
+    headers["Content-Type"] = "application/json";
+    if (sessionToken) headers["Authorization"] = "Bearer " + sessionToken;
+  } else {
+    headers["Content-Type"] = "text/plain;charset=utf-8"; // يتجنب preflight مع Google Apps Script
+    if (sessionToken) { const u = new URL(url); u.searchParams.set("token", sessionToken); url = u.toString(); }
+  }
+  let res;
+  try {
+    res = await fetch(url, { ...options, headers, credentials: same ? "same-origin" : "omit" });
+  } catch (_) {
+    throw new Error("تعذر الاتصال بالخادم؛ تحقق من رابط الربط أو من الإنترنت");
+  }
   let data = {};
   try { data = await res.json(); } catch (_) {}
   if (!res.ok || data.ok === false) {
@@ -783,6 +797,7 @@ async function loadPending() {
   } catch (e) {
     if (e.status === 401 || e.status === 403) {
       authenticated = false;
+      sessionToken = "";
       $("adminPanel").classList.remove("visible");
     }
     toast("تعذر تحميل قائمة المراجعة: " + e.message);
@@ -873,7 +888,7 @@ $("loginForm").addEventListener("submit", async e => {
 
   try {
     if (!isRemoteApi(endpoint)) {
-      if (pass === getSavedPasscode()) {
+      if (pass.trim().toLowerCase() === getSavedPasscode().trim().toLowerCase()) {
         authenticated = true;
         $("password").value = "";
         $("loginModal").classList.remove("open");
@@ -895,6 +910,7 @@ $("loginForm").addEventListener("submit", async e => {
         password: pass
       })
     });
+    sessionToken = data.token || "";
     authenticated = data.authenticated !== false;
     $("password").value = "";
     $("loginModal").classList.remove("open");
@@ -933,6 +949,7 @@ $("logoutBtn").addEventListener("click", async () => {
     } catch (_) {}
   }
   authenticated = false;
+  sessionToken = "";
   pendingItems = [];
   $("adminPanel").classList.remove("visible");
   toast("تم إنهاء الجلسة.");
@@ -982,7 +999,7 @@ $("pendingFeed").addEventListener("click", async e => {
 
 $("exportBtn").addEventListener("click", async () => {
   try {
-    if (!isRemoteApi(endpoint)) {
+    {
       const headers = ["المعرف", "الاسم الظاهر", "مجهول", "تقييم الأستاذ", "تقييم المحاضرات", "تقييم الممارسات", "تاريخ النشر", "وجهة النظر"];
       const rows = publishedItems.map(x => [
         x.id,
@@ -992,13 +1009,11 @@ $("exportBtn").addEventListener("click", async () => {
         x.lecture_rating,
         x.practice_rating,
         x.published_at || "",
-        String(x.text || "").replace(/?
-/g, " ")
+        String(x.text || "").replace(/\r?\n/g, " ")
       ]);
-      const csv = "﻿" + [headers, ...rows]
+      const csv = "\ufeff" + [headers, ...rows]
         .map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
-        .join("
-");
+        .join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1010,15 +1025,6 @@ $("exportBtn").addEventListener("click", async () => {
       return;
     }
 
-    const response = await fetch(buildUrl(endpoint, { action: "export" }), { credentials: "same-origin" });
-    if (!response.ok) throw new Error("رفض الخادم عملية التصدير");
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "academic-impact-report.csv";
-    a.click();
-    URL.revokeObjectURL(url);
   } catch (err) {
     toast("تعذر التصدير: " + err.message);
   }
