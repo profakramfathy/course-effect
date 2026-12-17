@@ -566,6 +566,7 @@ textarea { min-height: 125px; resize: vertical; }
 const STORAGE_KEY = "athar_platform_items_v1";
 const PASSCODE_KEY = "athar_faculty_passcode_v1";
 const ENDPOINT_KEY = "athar_api_endpoint_v1";
+const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxUFbHAT98WpTw9kaNFhVq36uuZ-iTwNJBwgUvL2RJH-A82LFJXlM88DFIZV2P5Jf1HzQ/exec";
 const DEFAULT_PASSCODE = "profakram";
 
 const SEED_ITEMS = [
@@ -623,7 +624,9 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
 }[c]));
 
 function getEndpoint() {
-  return (localStorage.getItem(ENDPOINT_KEY) || "").trim();
+  const saved = localStorage.getItem(ENDPOINT_KEY);
+  if (saved !== null) return saved.trim();
+  return DEFAULT_ENDPOINT;
 }
 
 function isRemoteApi(url) {
@@ -653,7 +656,7 @@ async function apiRequest(url, options = {}) {
     headers["Content-Type"] = "application/json";
     if (sessionToken) headers["Authorization"] = "Bearer " + sessionToken;
   } else {
-    headers["Content-Type"] = "text/plain;charset=utf-8"; // يتجنب preflight مع Google Apps Script
+    headers["Content-Type"] = "text/plain;charset=utf-8";
     if (sessionToken) { const u = new URL(url); u.searchParams.set("token", sessionToken); url = u.toString(); }
   }
   let res;
@@ -999,38 +1002,33 @@ $("pendingFeed").addEventListener("click", async e => {
 
 $("exportBtn").addEventListener("click", async () => {
   try {
-    {
-      const headers = ["المعرف", "الاسم الظاهر", "مجهول", "تقييم الأستاذ", "تقييم المحاضرات", "تقييم الممارسات", "تاريخ النشر", "وجهة النظر"];
-      const rows = publishedItems.map(x => [
-        x.id,
-        x.display_name,
-        x.anonymous ? "نعم" : "لا",
-        x.teacher_rating,
-        x.lecture_rating,
-        x.practice_rating,
-        x.published_at || "",
-        String(x.text || "").replace(/\r?\n/g, " ")
-      ]);
-      const csv = "\ufeff" + [headers, ...rows]
-        .map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
-        .join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `academic-impact-report-${new Date().toISOString().split("T")[0]}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      toast("تم تنزيل تقرير CSV للمشاركات المعتمدة.");
-      return;
-    }
-
+    const headers = ["المعرف", "الاسم الظاهر", "مجهول", "تقييم الأستاذ", "تقييم المحاضرات", "تقييم الممارسات", "تاريخ النشر", "وجهة النظر"];
+    const rows = publishedItems.map(x => [
+      x.id,
+      x.display_name,
+      x.anonymous ? "نعم" : "لا",
+      x.teacher_rating,
+      x.lecture_rating,
+      x.practice_rating,
+      x.published_at || "",
+      String(x.text || "").replace(/\r?\n/g, " ")
+    ]);
+    const csv = "\uFEFF" + [headers, ...rows]
+      .map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `academic-impact-report-${new Date().toISOString().split("T")[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("تم تنزيل تقرير CSV للمشاركات المعتمدة.");
   } catch (err) {
     toast("تعذر التصدير: " + err.message);
   }
 });
 
-// Backend endpoint modal handlers
 $("backendBtn").addEventListener("click", () => {
   $("endpointInput").value = getEndpoint();
   $("backendModal").classList.add("open");
