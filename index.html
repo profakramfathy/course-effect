@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الأثر - تصميم الأستاذ الدكتور أكرم فتحى مصطفى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-hover: #0b3a47;
+      --secondary: #167d8e;
+      --accent: #2ec4b6;
+      --bg: #f3f7f8;
+      --surface: #ffffff;
+      --surface-alt: #eaf2f4;
+      --text: #162a30;
+      --text-muted: #526a71;
+      --border: #d4e2e6;
+      --star: #f59e0b;
+      --star-empty: #cbd5e1;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 8px 24px rgba(15, 76, 92, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #2ec4b6;
+      --primary-hover: #25a99d;
+      --secondary: #167d8e;
+      --accent: #0f4c5c;
+      --bg: #0b191d;
+      --surface: #12262c;
+      --surface-alt: #18323a;
+      --text: #e8f3f5;
+      --text-muted: #98b4bc;
+      --border: #23434d;
+      --star-empty: #35545e;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f4c5c 0%, #167d8e 100%);
+      color: #ffffff;
+      padding: 20px 0 28px;
+      box-shadow: 0 4px 20px rgba(15, 76, 92, 0.2);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.92rem;
+      opacity: 0.95;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .brand-sub a,
+    footer a {
+      color: #ffffff;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    footer a {
+      color: var(--primary);
+    }
+
+    .brand-sub a:hover,
+    footer a:hover {
+      opacity: 0.85;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .hero-desc {
+      max-width: 780px;
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin: -18px auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 2;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--warning);
+      display: inline-block;
+    }
+
+    .dot.online {
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+
+    .dot.error {
+      background: var(--danger);
+    }
+
+    .status-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-icon {
+      font-size: 1.7rem;
+      opacity: 0.9;
+    }
+
+    /* Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(22, 125, 142, 0.16);
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Star Rating */
+    .rating-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rating-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .stars {
+      display: inline-flex;
+      flex-direction: row-reverse;
+      gap: 3px;
+    }
+
+    .stars button {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: var(--star-empty);
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.12s ease;
+      line-height: 1;
+      padding: 2px;
+    }
+
+    .stars button.active,
+    .stars button:hover,
+    .stars button:hover ~ button {
+      color: var(--star);
+    }
+
+    .stars button:hover {
+      transform: scale(1.15);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #09181b;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--secondary);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .toolbar select {
+      width: auto;
+      min-width: 145px;
+    }
+
+    /* Feedback List */
+    .feedback-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .feedback-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .feedback-item:hover {
+      border-color: var(--secondary);
+      transform: translateY(-1px);
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f4c5c, #2ec4b6);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .feedback-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .feedback-text {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    .feedback-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .like-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .like-btn:hover,
+    .like-btn.liked {
+      background: rgba(46, 196, 182, 0.16);
+      border-color: var(--secondary);
+      color: var(--primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modal-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #0f4c5c;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0 32px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo-box" aria-hidden="true">🎓</div>
+          <div>
+            <div class="brand-title">لوحة الأثر</div>
+            <div class="brand-sub">تصميم <a href="https://profakram.tiiny.site/" target="_blank" rel="noopener noreferrer">الأستاذ الدكتور أكرم فتحى مصطفى</a> أستاذ تكنولوجيا التعليم - جامعة قنا</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-ghost" id="btnSettings" title="إعدادات الربط السحابي">
+            ☁️ إعدادات الربط
+          </button>
+          <button type="button" class="btn-ghost" id="btnExport" title="تصدير البيانات إلى CSV">
+            📥 تصدير CSV
+          </button>
+          <button type="button" class="btn-ghost" id="btnTheme" title="تبديل المظهر">
+            🌙 ليلي
+          </button>
+        </div>
+      </div>
+      <p class="hero-desc">
+        مساحة حرة وآمنة لتسجيل أثر مقرر <strong>مدخل إلى تكنولوجيا التعليم</strong> من وجهة نظرك في أستاذ المقرر، المحاضرات، والممارسات التطبيقية. يمكنك كتابة اسمك أو اختيار المشاركة بدون اسم.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-indicator">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">وضع التخزين المحلي الاحتياطي (اضغط إعدادات الربط للاتصال بـ Google Sheets)</span>
+      </div>
+      <div class="status-actions">
+        <button type="button" class="btn btn-secondary" id="btnSync">🔄 مزامنة الآن</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <section class="stats-grid" aria-label="إحصائيات الأثر">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">إجمالي المشاركات</div>
+          <div class="stat-value" id="statCount">0</div>
+        </div>
+        <div class="stat-icon">💬</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">تقييم أستاذ المقرر</div>
+          <div class="stat-value" id="statProf">0.0</div>
+        </div>
+        <div class="stat-icon">👨‍🏫</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">تقييم المحاضرات</div>
+          <div class="stat-value" id="statLec">0.0</div>
+        </div>
+        <div class="stat-icon">📚</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">تقييم الممارسات التطبيقية</div>
+          <div class="stat-value" id="statPrac">0.0</div>
+        </div>
+        <div class="stat-icon">🛠️</div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-grid">
+      <!-- Form Card -->
+      <div class="card">
+        <h2 class="card-title">✍️ سجّل أثرك في المقرر</h2>
+        <form id="impactForm">
+          <div class="form-group">
+            <label for="studentName">الاسم (اختياري)</label>
+            <input type="text" id="studentName" placeholder="اكتب اسمك هنا أو اتركه فارغاً..." maxlength="60" />
+            <label class="checkbox-row">
+              <input type="checkbox" id="isAnonymous" />
+              <span>النشر بدون إظهار الاسم (مشارك مجهول)</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>تقييمك للمحاور الأساسية</label>
+            <div class="rating-box">
+              <span class="rating-label">أستاذ المقرر</span>
+              <div class="stars" data-field="professor"></div>
+            </div>
+            <div class="rating-box">
+              <span class="rating-label">المحاضرات</span>
+              <div class="stars" data-field="lectures"></div>
+            </div>
+            <div class="rating-box">
+              <span class="rating-label">الممارسات التطبيقية</span>
+              <div class="stars" data-field="practices"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="feedbackText">وجهة نظرك وأثر المقرر *</label>
+            <textarea id="feedbackText" required placeholder="اكتب انطباعك عن المقرر، أسلوب الشرح، المحاضرات، الممارسات العملية، وأهم ما استفدت منه..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btnSubmit">🚀 نشر الأثر في اللوحة</button>
+        </form>
+      </div>
+
+      <!-- Feed Card -->
+      <div class="card">
+        <h2 class="card-title">📋 لوحة آثار الطلاب</h2>
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="ابحث في الآثار أو الأسماء..." />
+          <select id="filterSelect">
+            <option value="all">جميع المشاركات</option>
+            <option value="named">بأسماء الطلاب</option>
+            <option value="anonymous">بدون اسم</option>
+          </select>
+          <select id="sortSelect">
+            <option value="newest">الأحدث أولاً</option>
+            <option value="likes">الأكثر تأييداً</option>
+            <option value="rating">الأعلى تقييماً</option>
+          </select>
+        </div>
+
+        <div class="feedback-list" id="feedbackList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      لوحة الأثر — تصميم <a href="https://profakram.tiiny.site/" target="_blank" rel="noopener noreferrer">الأستاذ الدكتور أكرم فتحى مصطفى</a> أستاذ تكنولوجيا التعليم - جامعة قنا
+    </div>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">☁️ إعدادات الربط السحابي (Google Sheets)</h3>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <p class="modal-note">
+        الصق رابط <strong>Web App URL</strong> الناتج من نشر كود <strong>Google Apps Script</strong> ليتم حفظ وعرض آراء جميع الطلاب تلقائياً في جدول Google Sheets. عند ترك الحقل فارغاً سيعمل الموقع في الوضع المحلي الاحتياطي.
+      </p>
+      <div class="form-group">
+        <label for="scriptUrlInput">رابط Google Apps Script (Web App)</label>
+        <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/....../exec" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" style="width:auto;flex:1;" id="btnSaveUrl">حفظ والاتصال</button>
+        <button type="button" class="btn btn-danger" id="btnClearUrl">فصل الربط</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'athar_board_entries_v1';
+    const LIKED_KEY = 'athar_board_liked_v1';
+    const SCRIPT_URL_KEY = 'athar_board_script_url_v1';
+    const THEME_KEY = 'athar_board_theme_v1';
+
+    const DEFAULT_SAMPLES = [
+      {
+        id: 'sample_1',
+        name: 'سارة محمود',
+        isAnonymous: false,
+        date: '2026-12-12',
+        professor: 5,
+        lectures: 5,
+        practices: 5,
+        text: 'المقرر غيّر نظرتي تماماً لدور التكنولوجيا في التعليم. الشرح واضح جداً والتطبيقات العملية في المحاضرات ساعدتنا على فهم المفاهيم بسهولة.',
+        likes: 12
+      },
+      {
+        id: 'sample_2',
+        name: 'طالب/ـة في المقرر',
+        isAnonymous: true,
+        date: '2026-12-14',
+        professor: 5,
+        lectures: 5,
+        practices: 4,
+        text: 'أكثر ما أعجبني هو التفاعل داخل المدرج وربط الجانب النظري بالممارسات الواقعية الحديثة.',
+        likes: 8
+      }
+    ];
+
+    let entries = [];
+    let likedIds = new Set();
+    let scriptUrl = '';
+    const ratings = { professor: 5, lectures: 5, practices: 5 };
+
+    // DOM Elements
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const feedbackList = document.getElementById('feedbackList');
+    const impactForm = document.getElementById('impactForm');
+    const studentNameInput = document.getElementById('studentName');
+    const isAnonymousInput = document.getElementById('isAnonymous');
+    const feedbackTextInput = document.getElementById('feedbackText');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const searchInput = document.getElementById('searchInput');
+    const filterSelect = document.getElementById('filterSelect');
+    const sortSelect = document.getElementById('sortSelect');
+    const settingsModal = document.getElementById('settingsModal');
+    const scriptUrlInput = document.getElementById('scriptUrlInput');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 3200);
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      document.getElementById('btnTheme').textContent = theme === 'dark' ? '☀️ نهاري' : '🌙 ليلي';
+    }
+
+    function setStatus(state, message) {
+      statusDot.className = 'dot';
+      if (state === 'online') statusDot.classList.add('online');
+      if (state === 'error') statusDot.classList.add('error');
+      statusText.textContent = message;
+    }
+
+    function loadLocal() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        entries = Array.isArray(saved) && saved.length > 0 ? saved : [...DEFAULT_SAMPLES];
+      } catch {
+        entries = [...DEFAULT_SAMPLES];
+      }
+      try {
+        const liked = JSON.parse(localStorage.getItem(LIKED_KEY) || '[]');
+        likedIds = new Set(Array.isArray(liked) ? liked : []);
+      } catch {
+        likedIds = new Set();
+      }
+      scriptUrl = localStorage.getItem(SCRIPT_URL_KEY) || '';
+      scriptUrlInput.value = scriptUrl;
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(LIKED_KEY, JSON.stringify(Array.from(likedIds)));
+    }
+
+    function renderStarPickers() {
+      document.querySelectorAll('.stars').forEach(container => {
+        const field = container.dataset.field;
+        container.innerHTML = '';
+        for (let i = 5; i >= 1; i--) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = '★';
+          btn.setAttribute('aria-label', `${i} من 5`);
+          if (i <= ratings[field]) btn.classList.add('active');
+          btn.addEventListener('click', () => {
+            ratings[field] = i;
+            renderStarPickers();
+          });
+          container.appendChild(btn);
+        }
+      });
+    }
+
+    function avg(arr) {
+      if (!arr.length) return '0.0';
+      return (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    }
+
+    function updateStats() {
+      document.getElementById('statCount').textContent = entries.length;
+      document.getElementById('statProf').textContent = avg(entries.map(e => Number(e.professor) || 0));
+      document.getElementById('statLec').textContent = avg(entries.map(e => Number(e.lectures) || 0));
+      document.getElementById('statPrac').textContent = avg(entries.map(e => Number(e.practices) || 0));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[s]);
+    }
+
+    function renderList() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filter = filterSelect.value;
+      const sort = sortSelect.value;
+
+      let list = entries.filter(item => {
+        if (filter === 'named' && item.isAnonymous) return false;
+        if (filter === 'anonymous' && !item.isAnonymous) return false;
+        if (q) {
+          const hay = `${item.name} ${item.text}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'likes') {
+        list.sort((a, b) => (Number(b.likes) || 0) - (Number(a.likes) || 0));
+      } else if (sort === 'rating') {
+        const score = e => (Number(e.professor) + Number(e.lectures) + Number(e.practices)) / 3;
+        list.sort((a, b) => score(b) - score(a));
+      }
+
+      if (!list.length) {
+        feedbackList.innerHTML = '<div class="empty-state">لا توجد مشاركات مطابقة للبحث حالياً. كن أول من يضيف أثره!</div>';
+        return;
+      }
+
+      feedbackList.innerHTML = list.map(item => {
+        const isAnon = Boolean(item.isAnonymous);
+        const displayName = isAnon ? 'طالب/ـة في المقرر' : (item.name || 'طالب/ـة في المقرر');
+        const initial = isAnon ? '؟' : displayName.trim().charAt(0);
+        const liked = likedIds.has(item.id);
+        return `
+          <article class="feedback-item">
+            <div class="feedback-header">
+              <div class="author-wrap">
+                <div class="avatar">${escapeHtml(initial)}</div>
+                <div>
+                  <div class="author-name">${escapeHtml(displayName)}</div>
+                  <div class="feedback-date">${escapeHtml(item.date || '')}</div>
+                </div>
+              </div>
+              <div class="badges">
+                <span class="badge">الأستاذ: ${Number(item.professor) || 5}/5</span>
+                <span class="badge">المحاضرات: ${Number(item.lectures) || 5}/5</span>
+                <span class="badge">الممارسات: ${Number(item.practices) || 5}/5</span>
+              </div>
+            </div>
+            <p class="feedback-text">${escapeHtml(item.text)}</p>
+            <div class="feedback-footer">
+              <button type="button" class="like-btn ${liked ? 'liked' : ''}" data-like-id="${escapeHtml(item.id)}">
+                👍 أؤيد هذا الرأي (${Number(item.likes) || 0})
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      feedbackList.querySelectorAll('[data-like-id]').forEach(btn => {
+        btn.addEventListener('click', () => handleLike(btn.dataset.likeId));
+      });
+    }
+
+    async function syncFromCloud(showMessage = false) {
+      if (!scriptUrl) {
+        setStatus('local', 'وضع التخزين المحلي الاحتياطي (اضغط إعدادات الربط للاتصال بـ Google Sheets)');
+        if (showMessage) showToast('أنت تعمل حالياً في الوضع المحلي الاحتياطي.');
+        return;
+      }
+
+      setStatus('local', 'جاري المزامنة مع Google Sheets...');
+      try {
+        const res = await fetch(`${scriptUrl}${scriptUrl.includes('?') ? '&' : '?'}action=list`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.data)) {
+          entries = json.data;
+          saveLocal();
+          updateStats();
+          renderList();
+          setStatus('online', 'متصل بـ Google Sheets — يتم عرض ومزامنة ردود جميع الطلاب.');
+          if (showMessage) showToast('تمت المزامنة مع Google Sheets بنجاح ✅');
+        } else {
+          throw new Error(json?.error || 'استجابة غير صالحة');
+        }
+      } catch (err) {
+        setStatus('error', 'تعذر الاتصال بـ Google Sheets — يتم عرض النسخة المحلية الاحتياطية.');
+        if (showMessage) showToast('تعذر الاتصال بالخادم، تم الاعتماد على النسخة المحلية.');
+      }
+    }
+
+    async function handleLike(id) {
+      const target = entries.find(e => e.id === id);
+      if (!target) return;
+
+      const alreadyLiked = likedIds.has(id);
+      const nextLikes = Math.max(0, (Number(target.likes) || 0) + (alreadyLiked ? -1 : 1));
+      target.likes = nextLikes;
+      if (alreadyLiked) likedIds.delete(id);
+      else likedIds.add(id);
+
+      saveLocal();
+      renderList();
+
+      if (scriptUrl) {
+        try {
+          await fetch(scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'like', id, likes: nextLikes })
+          });
+        } catch {
+          // Keeps local update seamlessly
+        }
+      }
+    }
+
+    impactForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const text = feedbackTextInput.value.trim();
+      if (!text) return;
+
+      const isAnon = isAnonymousInput.checked || !studentNameInput.value.trim();
+      const entry = {
+        id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: isAnon ? 'طالب/ـة في المقرر' : studentNameInput.value.trim(),
+        isAnonymous: isAnon,
+        date: new Date().toISOString().split('T')[0],
+        professor: ratings.professor,
+        lectures: ratings.lectures,
+        practices: ratings.practices,
+        text,
+        likes: 0
+      };
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'جاري النشر...';
+
+      entries.unshift(entry);
+      saveLocal();
+      updateStats();
+      renderList();
+
+      if (scriptUrl) {
+        try {
+          await fetch(scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'create', entry })
+          });
+          setStatus('online', 'متصل بـ Google Sheets — تم حفظ مشاركتك سحابياً.');
+          showToast('تم نشر أثرك وحفظه في Google Sheets بنجاح ✅');
+        } catch {
+          showToast('تم الحفظ محلياً (تعذر الإرسال السحابي حالياً).');
+        }
+      } else {
+        showToast('تم نشر أثرك محلياً بنجاح ✅');
+      }
+
+      impactForm.reset();
+      studentNameInput.disabled = false;
+      ratings.professor = 5;
+      ratings.lectures = 5;
+      ratings.practices = 5;
+      renderStarPickers();
+
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = '🚀 نشر الأثر في اللوحة';
+    });
+
+    isAnonymousInput.addEventListener('change', () => {
+      studentNameInput.disabled = isAnonymousInput.checked;
+      if (isAnonymousInput.checked) studentNameInput.value = '';
+    });
+
+    searchInput.addEventListener('input', renderList);
+    filterSelect.addEventListener('change', renderList);
+    sortSelect.addEventListener('change', renderList);
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('btnSync').addEventListener('click', () => syncFromCloud(true));
+
+    document.getElementById('btnSettings').addEventListener('click', () => {
+      scriptUrlInput.value = scriptUrl;
+      settingsModal.classList.add('open');
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', () => {
+      settingsModal.classList.remove('open');
+    });
+
+    settingsModal.addEventListener('click', e => {
+      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+
+    document.getElementById('btnSaveUrl').addEventListener('click', () => {
+      const val = scriptUrlInput.value.trim();
+      scriptUrl = val;
+      if (val) {
+        localStorage.setItem(SCRIPT_URL_KEY, val);
+        settingsModal.classList.remove('open');
+        syncFromCloud(true);
+      } else {
+        localStorage.removeItem(SCRIPT_URL_KEY);
+        setStatus('local', 'وضع التخزين المحلي الاحتياطي (اضغط إعدادات الربط للاتصال بـ Google Sheets)');
+        settingsModal.classList.remove('open');
+        showToast('تم التحويل إلى الوضع المحلي.');
+      }
+    });
+
+    document.getElementById('btnClearUrl').addEventListener('click', () => {
+      scriptUrl = '';
+      scriptUrlInput.value = '';
+      localStorage.removeItem(SCRIPT_URL_KEY);
+      setStatus('local', 'وضع التخزين المحلي الاحتياطي (اضغط إعدادات الربط للاتصال بـ Google Sheets)');
+      settingsModal.classList.remove('open');
+      showToast('تم فصل الربط السحابي.');
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const headers = ['المعرف', 'الاسم', 'بدون اسم', 'التاريخ', 'تقييم الأستاذ', 'تقييم المحاضرات', 'تقييم الممارسات', 'وجهة النظر', 'التأييدات'];
+      const rows = entries.map(e => [
+        e.id, e.name, e.isAnonymous ? 'نعم' : 'لا', e.date,
+        e.professor, e.lectures, e.practices,
+        String(e.text || '').replace(/\r?\n/g, ' '), e.likes || 0
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows]
+        .map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `لوحة_الأثر_${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف CSV بنجاح 📥');
+    });
+
+    // Init
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+    setTheme(savedTheme);
+    loadLocal();
+    renderStarPickers();
+    updateStats();
+    renderList();
+    if (scriptUrl) syncFromCloud(false);
+  </script>
+</body>
+</html>
